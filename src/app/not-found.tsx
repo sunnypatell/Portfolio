@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container, ctaClass } from "@/components/ui/primitives";
@@ -11,6 +11,15 @@ export const metadata: Metadata = {
   openGraph: null,
   twitter: null,
 };
+
+// next bundles this page into every route, so it skips the <Image> runtime and its preload
+const { props: bitmoji } = getImageProps({
+  src: "/assets/thinking-bitmoji.webp",
+  alt: "Sunny, thinking it over",
+  width: 300,
+  height: 300,
+  className: "mx-auto w-40 select-none sm:w-full sm:max-w-[280px]",
+});
 
 export default function NotFound() {
   return (
@@ -37,19 +46,13 @@ export default function NotFound() {
             className={`${ctaClass} mt-8`}
           >
             Back home
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
           </Link>
         </div>
 
         <div className="order-first sm:order-last">
-          <Image
-            src="/assets/thinking-bitmoji.webp"
-            alt="Sunny, thinking it over"
-            width={300}
-            height={300}
-            className="mx-auto w-40 select-none sm:w-full sm:max-w-[280px]"
-            preload
-          />
+          {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+          <img {...bitmoji} />
         </div>
       </Container>
     </div>

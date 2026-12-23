@@ -1,7 +1,7 @@
 "use client";
 
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Center, OrbitControls, useGLTF } from "@react-three/drei";
+import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
+import { Center, OrbitControls } from "@react-three/drei";
 import {
   EffectComposer,
   Bloom,
@@ -10,12 +10,15 @@ import {
 } from "@react-three/postprocessing";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Texture, type Group, type Mesh } from "three";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const MODEL_URL = "/models/retro_computer.glb?v=6"; // swap this one path to use a different rig
+const withMeshopt = (loader: GLTFLoader) => void loader.setMeshoptDecoder(MeshoptDecoder);
 
 function Model({ scale, onLive }: { scale: number; onLive: () => void }) {
   const ref = useRef<Group>(null);
-  const { scene } = useGLTF(MODEL_URL, false); // meshopt only, so skip the draco decoder
+  const { scene } = useLoader(GLTFLoader, MODEL_URL, withMeshopt);
 
   // the gltf cache outlives this canvas; dispose so it stops holding on to the old renderer
   useEffect(
@@ -52,7 +55,7 @@ function Model({ scale, onLive }: { scale: number; onLive: () => void }) {
     </Center>
   );
 }
-useGLTF.preload(MODEL_URL, false);
+useLoader.preload(GLTFLoader, MODEL_URL, withMeshopt);
 
 function ContextLossGuard({ onLost }: { onLost: () => void }) {
   const canvas = useThree((s) => s.gl.domElement);

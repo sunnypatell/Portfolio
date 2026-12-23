@@ -7,7 +7,7 @@ import { Magnetic } from "@/components/motion/magnetic";
 import { BootSequence } from "@/components/ui/boot-sequence";
 import { ScrollCue } from "@/components/ui/scroll-cue";
 import { LazyDevice } from "@/components/three/lazy-device";
-import { profile } from "@/content/site";
+import { profile } from "@/content/profile";
 
 export function Hero() {
   return (

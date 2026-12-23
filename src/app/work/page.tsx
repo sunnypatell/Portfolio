@@ -4,7 +4,7 @@ import { Container, Eyebrow } from "@/components/ui/primitives";
 import { RevealText } from "@/components/motion/reveal-text";
 import { Reveal } from "@/components/ui/reveal";
 import { ExperienceSpotlight } from "@/components/work/experience-spotlight";
-import { education, certifications } from "@/content/site";
+import { certifications, education, experiences } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -30,7 +30,7 @@ export default function WorkPage() {
 
       <Container className="mt-14">
         <h2 className="sr-only">Experience</h2>
-        <ExperienceSpotlight />
+        <ExperienceSpotlight experiences={experiences} />
       </Container>
 
       <Container className="mt-20 grid gap-12 border-t border-line pt-14 pb-28 lg:grid-cols-2">

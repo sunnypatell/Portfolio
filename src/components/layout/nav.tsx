@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { cn } from "@/lib/utils";
 import { useBrowserValue, useMediaQuery, useScrollBlock } from "@/lib/hooks";
-import { navLinks, profile } from "@/content/site";
+import { navLinks, profile } from "@/content/profile";
 import { Magnetic } from "@/components/motion/magnetic";
 
 export function Nav() {
