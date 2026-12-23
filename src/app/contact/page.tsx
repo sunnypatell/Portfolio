@@ -12,13 +12,12 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Get in touch with Sunny Patel, a full-stack software developer in the Greater Toronto Area. Email, LinkedIn, or the contact form all reach me directly.",
-  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   return (
     <div className="flex min-h-dvh items-center pt-32 pb-24">
-      <Container className="w-full">
+      <Container>
         <Eyebrow>contact</Eyebrow>
         <RevealText
           as="h1"
@@ -28,7 +27,7 @@ export default function ContactPage() {
         </RevealText>
 
         <div className="mt-12 grid gap-14 lg:grid-cols-2 lg:gap-20">
-          <div>
+          <div className="min-w-0">
             <p className="max-w-md text-lg leading-relaxed text-bone-dim">
               Open to new-grad roles and hard problems. The fastest way to reach
               me is right here.
@@ -38,9 +37,9 @@ export default function ContactPage() {
               <Magnetic>
                 <a
                   href={`mailto:${profile.email}`}
-                  className="inline-flex items-center gap-3 font-display text-xl text-bone transition-colors hover:text-ember sm:text-2xl"
+                  className="inline-flex items-center gap-3 font-display text-xl text-bone transition-colors hover:text-ember max-[360px]:text-base sm:text-2xl"
                 >
-                  <Mail className="h-5 w-5 text-ember" />
+                  <Mail className="h-5 w-5 shrink-0 text-ember" />
                   {profile.email}
                 </a>
               </Magnetic>
@@ -52,11 +51,11 @@ export default function ContactPage() {
                   href={profile.socials.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="GitHub profile, opens in a new tab"
                   className="group inline-flex items-center gap-3 text-bone transition-colors hover:text-ember"
                 >
                   <GithubIcon className="h-4 w-4 text-muted transition-colors group-hover:text-ember" />
                   github.com/sunnypatell
+                  <span className="sr-only">(opens in a new tab)</span>
                 </a>
               </li>
               <li>
@@ -64,11 +63,11 @@ export default function ContactPage() {
                   href={profile.socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="LinkedIn profile, opens in a new tab"
                   className="group inline-flex items-center gap-3 text-bone transition-colors hover:text-ember"
                 >
                   <LinkedinIcon className="h-4 w-4 text-muted transition-colors group-hover:text-ember" />
                   Sunny Patel
+                  <span className="sr-only">on LinkedIn (opens in a new tab)</span>
                 </a>
               </li>
               <li className="inline-flex items-center gap-3 text-muted">
@@ -83,6 +82,7 @@ export default function ContactPage() {
                 alt=""
                 width={320}
                 height={320}
+                loading="eager"
                 className="float-bob w-36 select-none drop-shadow-[0_12px_30px_rgba(0,0,0,0.45)] sm:w-44"
               />
             </div>

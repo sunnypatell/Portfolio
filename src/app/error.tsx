@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useEffect } from "react";
 import { Container, ctaClass } from "@/components/ui/primitives";
 import { reloadOnStaleChunk } from "@/lib/chunk-reload";
@@ -41,13 +40,13 @@ export default function ErrorPage({
             </div>
           </div>
           <div className="order-first flex justify-center lg:order-none lg:justify-end">
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src="/assets/error-bitmoji.webp"
               alt=""
               aria-hidden
               width={697}
               height={587}
-              preload
               className="float-bob h-auto w-52 select-none drop-shadow-[0_14px_34px_rgba(0,0,0,0.5)] sm:w-64"
             />
           </div>

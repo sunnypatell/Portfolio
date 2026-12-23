@@ -2,19 +2,26 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Container, Eyebrow } from "@/components/ui/primitives";
 import { RevealText } from "@/components/motion/reveal-text";
-import { Reveal } from "@/components/ui/reveal";
+import { Reveal, RiseIn } from "@/components/ui/reveal";
 import { RichText } from "@/components/ui/rich-text";
-import { about, skills } from "@/content/site";
+import { JsonLd, personId } from "@/components/ui/json-ld";
+import { about, siteUrl, skills } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About",
   description: "About Sunny Patel: a software developer who likes the whole problem.",
-  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
   return (
     <div className="pt-32 pb-28">
+      <JsonLd
+        data={{
+          "@type": "ProfilePage",
+          url: `${siteUrl}/about`,
+          mainEntity: { "@type": "Person", "@id": personId, name: "Sunny Patel" },
+        }}
+      />
       <Container>
         <Eyebrow>about</Eyebrow>
 
@@ -61,24 +68,27 @@ export default function AboutPage() {
             </RevealText>
 
             <div className="mt-8 space-y-5 text-lg leading-relaxed text-bone-dim">
-              {about.paragraphs.map((p, i) => (
-                <Reveal key={i} delay={i * 0.05}>
-                  <p>
-                    <RichText text={p} />
-                  </p>
-                </Reveal>
-              ))}
+              {about.paragraphs.map((p, i) => {
+                const Enter = i < 2 ? RiseIn : Reveal;
+                return (
+                  <Enter key={i} delay={i * 0.05}>
+                    <p>
+                      <RichText text={p} />
+                    </p>
+                  </Enter>
+                );
+              })}
             </div>
 
             <div className="mt-12">
-              <Eyebrow>now</Eyebrow>
+              <Eyebrow as="h2">now</Eyebrow>
               <ul className="mt-4 space-y-2.5">
                 {about.now.map((n) => (
                   <li
                     key={n}
                     className="flex gap-3 text-[0.97rem] leading-relaxed text-bone-dim"
                   >
-                    <span className="mt-2 h-px w-3 shrink-0 bg-ember/60" />
+                    <span className="mt-[0.8em] h-px w-3 shrink-0 bg-ember/60" />
                     {n}
                   </li>
                 ))}
@@ -88,14 +98,14 @@ export default function AboutPage() {
         </div>
 
         <div className="mt-20 border-t border-line pt-14">
-          <Eyebrow>tools I reach for</Eyebrow>
+          <Eyebrow as="h2">tools I reach for</Eyebrow>
           <div className="mt-8 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {skills.map((g) => (
               <div key={g.group}>
-                <h2 className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.18em] text-bone">
+                <h3 className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.18em] text-bone">
                   <span className="h-px w-4 bg-ember" />
                   {g.group}
-                </h2>
+                </h3>
                 <ul className="mt-4 flex flex-wrap gap-2 font-mono text-[0.78rem]">
                   {g.items.map((it) => (
                     <li

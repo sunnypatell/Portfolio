@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 export function ProjectWindow({
   src,
   alt,
+  sizes,
   url,
   className,
   preload,
@@ -14,6 +15,7 @@ export function ProjectWindow({
 }: {
   src: string;
   alt: string;
+  sizes: string;
   url?: string;
   className?: string;
   preload?: boolean;
@@ -29,8 +31,11 @@ export function ProjectWindow({
         />
       )}
       <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-float">
-        <div className="flex items-center gap-1.5 border-b border-line bg-ink/50 px-3.5 py-2.5">
-          <span aria-hidden className="flex items-center gap-1.5">
+        <div
+          aria-hidden
+          className="flex h-[2.3rem] items-center gap-1.5 border-b border-line bg-ink/50 px-3.5"
+        >
+          <span className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-dot-inactive" />
             <span className="h-2.5 w-2.5 rounded-full bg-dot-inactive" />
             <span className="h-2.5 w-2.5 rounded-full bg-dot-inactive" />
@@ -46,7 +51,7 @@ export function ProjectWindow({
             src={src}
             alt={alt}
             fill
-            sizes="(max-width: 768px) 100vw, 50vw"
+            sizes={sizes}
             preload={preload}
             className={cn(
               "object-cover transition-transform duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]",

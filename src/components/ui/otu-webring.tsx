@@ -29,6 +29,9 @@ export function OtuWebring() {
         <img
           src="/assets/otu-ring.svg"
           alt=""
+          width={512}
+          height={512}
+          loading="lazy"
           className="h-4.5 w-auto opacity-55 transition-opacity hover:opacity-100"
         />
       </a>

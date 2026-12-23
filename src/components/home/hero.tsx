@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Container, ctaClass } from "@/components/ui/primitives";
@@ -9,7 +7,7 @@ import { Magnetic } from "@/components/motion/magnetic";
 import { BootSequence } from "@/components/ui/boot-sequence";
 import { ScrollCue } from "@/components/ui/scroll-cue";
 import { LazyDevice } from "@/components/three/lazy-device";
-import { profile } from "@/content/site";
+import { profile } from "@/content/profile";
 
 export function Hero() {
   return (
@@ -67,8 +65,9 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative h-[40vh] min-h-[300px] w-full lg:h-[80vh]">
-          <LazyDevice poster="/assets/hero-poster.webp" />
+        {/* the camera's view narrows as the canvas gets taller, so desktop height follows the width */}
+        <div className="relative h-[40vh] min-h-[300px] w-full lg:aspect-[4/7] lg:h-auto lg:max-h-[80vh]">
+          <LazyDevice poster="/assets/hero-poster-v2.webp" />
         </div>
       </Container>
       <ScrollCue />

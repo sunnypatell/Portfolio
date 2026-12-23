@@ -1,33 +1,7 @@
 // single source of truth. copy is researched against the real repos + live sites
 // and fact-checked: portfolio voice, irrejectable, 100% true. no em dashes.
 
-export const siteUrl = "https://www.sunnypatel.net";
-
-// the one social card every route shares
-export const ogImage = {
-  url: "/og-image.png",
-  width: 2560,
-  height: 1280,
-  alt: "Sunny Patel, I build the whole stack, from the screen to the silicon",
-};
-
-export const profile = {
-  name: "Sunny Patel",
-  role: "Software Developer",
-  location: "Greater Toronto Area, Canada",
-  email: "sunnypatel124555@gmail.com",
-  resume: "/resume",
-  resumeFile: "/Sunny-Patel-Resume.pdf",
-  socials: {
-    github: "https://github.com/sunnypatell",
-    linkedin: "https://www.linkedin.com/in/sunny-patel-30b460204/",
-  },
-  status: {
-    available: "Open to software roles",
-  },
-  intro:
-    "I build full-stack software **people actually use**, and I understand it **the whole way down**, to the systems most apps just sit on top of. Give me the hardest problem in your stack, the one that has to hold, and I'll **own it end to end**.",
-} as const;
+export * from "./profile";
 
 export const about = {
   lead: "I build software at every layer it lives on, from the screen people touch to the systems running quietly underneath.",
@@ -55,7 +29,7 @@ export const capabilities = [
   },
   {
     title: "Systems & infrastructure",
-    body: "Directories, networks, and automation kept reliable at scale, including a 3,000+ object M&A cutover with zero downtime.",
+    body: "Directories, networks, and automation kept reliable at scale, including a 3,000+ object M&A migration with zero downtime.",
   },
   {
     title: "Cloud & delivery",
@@ -178,7 +152,7 @@ export const projects: Project[] = [
 
 Compilers and assemblers write those bits. Nothing read them back and said whether they were safe. Building the thing that does meant deriving the instruction set by experiment rather than documentation: take an encoding that assembled, flip one bit, decode the result, record what moved.
 
-The hard part is that a checker calibrated on a corpus cannot fail on that corpus. The tightest gap the compiler was seen to leave becomes the floor, by construction. So the real test was machine code basalt had never touched: NVIDIA's own shipped libraries, held out of every table the checker reads. The first run reported **6,593 errors** in a JPEG decoder that has never returned a wrong pixel, and not one of them was NVIDIA's. Thirteen were defects in basalt's own model, each invisible on a corpus it generates itself. Fixing those took it to zero, and zero over one library was not evidence either, so widening the held-out set by a factor of eighty took it straight back to 940 and found five more. [All thirteen corrections are written up](https://github.com/sunnypatell/basalt/blob/main/docs/FINDINGS.md).
+The hard part is that a checker calibrated on a corpus cannot fail on that corpus. The tightest gap the compiler was seen to leave becomes the floor, by construction. So the real test was machine code basalt had never touched: NVIDIA's own shipped libraries, held out of every table the checker reads. The first run reported **6,593 errors** in a JPEG decoder that has never returned a wrong pixel, and not one of them was NVIDIA's. Eight were defects in basalt's own model, each invisible on a corpus it generates itself. Fixing those took it to zero, and zero over one library was not evidence either, so widening the held-out set by a factor of eighty took it straight back to 940 and found five more. [All thirteen corrections are written up](https://github.com/sunnypatell/basalt/blob/main/docs/FINDINGS.md).
 
 Two more tools exist to keep that one honest. The assembler has to reproduce the vendor compiler's exact 128 bits, and does so for 4,585,336 of 5,237,448 shipped instructions with zero wrong, refusing anything it cannot place by name rather than guessing. The scheduler throws away every control bit the compiler chose, computes its own, and the GPU computes byte-identical results for 439 of 439 comparable kernels. A checker and a scheduler sharing a latency model will agree with each other while both being wrong, so only the silicon settles it.
 
@@ -240,17 +214,17 @@ Nothing NVIDIA wrote is in it. No source, no headers, no documentation: it drive
 
 Resumes (PDF or DOCX) are parsed fully client-side in a Web Worker with [\`pdfjs-dist\`](https://github.com/mozilla/pdf.js) and [\`mammoth\`](https://github.com/mwilliamson/mammoth.js), so the file itself never leaves the browser, only the extracted text is sent on. A custom NLP layer (tokenizer, TF-IDF, synonyms, and a multi-industry skills taxonomy) pulls sections, skills, and dates out of raw text.
 
-A deterministic rule engine then scores against all six platform profiles, weighting formatting, keyword match, sections, experience, education, and quantification, plus per-platform quirks, and switching between exact, fuzzy, and semantic keyword matching to mirror how each real system behaves. On top of it sits a cross-provider LLM chain, [Gemma 3 27B](https://ai.google.dev/gemma/docs/core) on Google falling back to [Llama 3.3 70B](https://console.groq.com/docs/models) on Groq, with the rule engine as a final fallback so the app keeps working even when every model provider is down.
+A deterministic rule engine then scores against all six platform profiles, weighting formatting, keyword match, sections, experience, education, and quantification, plus per-platform quirks, and switching between exact, fuzzy, and semantic keyword matching to mirror how each real system behaves. On top of it sits a cross-provider LLM chain, Gemini 3.5 Flash Lite on Google falling back to [GPT-OSS 120B](https://console.groq.com/docs/model/openai/gpt-oss-120b) on Groq and then to Gemini 3.1 Flash Lite, with the rule engine as a final fallback so the app keeps working even when every model provider is down.
 
 Auth and storage adapt to where it runs: Firebase and Firestore for the hosted build, anonymous localStorage for self-hosters, or on-prem LDAP and Active Directory. A live, Firestore-backed counter runs on the landing page, and the full behavior is written up in its own [documentation site](https://ats-screener.vercel.app/docs).`,
     highlights: [
       "Six platform profiles with [their own weights and thresholds](https://ats-screener.vercel.app/docs/scoring/methodology/); literal matching for Taleo, semantic for Greenhouse and Lever",
       "Web Worker parsing (`pdfjs-dist`, `mammoth`) keeps the file on-device, only the extracted text is sent",
-      "Cross-provider AI chain (Gemma 3 27B, Llama 3.3 70B, rule-engine fallback) behind a prompt cache and per-IP rate limiting",
+      "Cross-provider AI chain (Gemini 3.5 Flash Lite, GPT-OSS 120B, rule-engine fallback) behind a prompt cache and per-IP rate limiting",
       "Hand-built NLP instead of a paid parser: tokenizer, TF-IDF, synonyms, multi-industry skills taxonomy",
       "One codebase, three zero-cost deploys: Firebase, anonymous localStorage, or on-prem [Active Directory](https://ats-screener.vercel.app/docs/self-hosting/active-directory/)",
     ],
-    stack: ["SvelteKit", "TypeScript", "pdfjs-dist", "mammoth", "Custom NLP", "Gemma 3 27B", "Llama 3.3 70B", "Firebase", "Firestore", "Astro Starlight"],
+    stack: ["SvelteKit", "TypeScript", "pdfjs-dist", "mammoth", "Custom NLP", "Gemini 3.5 Flash Lite", "GPT-OSS 120B", "Firebase", "Firestore", "Astro Starlight"],
     links: {
       live: "https://ats-screener.vercel.app",
       repo: "https://github.com/sunnypatell/ats-screener",
@@ -336,27 +310,27 @@ There is too much here to check by hand, so the game plays itself. A Python harn
     oneLiner:
       "A cross-platform desktop app that turns Spotify playlists, albums, and tracks into tagged local audio files, no Spotify account or API key required.",
     summary:
-      "Sunnify is an open-source desktop app (macOS, Windows, Linux) that saves Spotify playlists as local audio in MP3, M4A, FLAC, Opus, or WAV, embedding cover art and tags for MP3, M4A, and FLAC. It reads track data from Spotify's public embed pages with no login, locates the matching audio via yt-dlp, and transcodes with a bundled FFmpeg. It handles 1000+ track playlists, resumes interrupted runs, and ships signed binaries with full supply-chain provenance. Still actively maintained.",
+      "Sunnify is an open-source desktop app (macOS, Windows, Linux) that saves Spotify playlists as local audio in MP3, M4A, FLAC, Opus, or WAV, embedding cover art and tags. It reads track data from Spotify's public embed pages with no login, locates the matching audio via yt-dlp, and transcodes with a bundled FFmpeg. It handles 1000+ track playlists, resumes interrupted runs, and ships signed binaries with full supply-chain provenance. Still actively maintained.",
     detail: `Spotify has no "download my playlist" path, and the usual scripts break once a playlist passes a few hundred tracks or hits a rate limit. Sunnify handles the full pipeline from URL to tagged file.
 
 The hard part is the data layer. Instead of an official API, it parses the \`__NEXT_DATA__\` JSON blob from Spotify's public embed pages, using layered path resolution and recursive fallbacks to survive the structural drift Spotify's A/B tests introduce. Embed pages cap near 100 tracks, so larger playlists fall back to Spotify's internal \`spclient\` API with a short-lived anonymous token to recover canonical order.
 
 Matching is where correctness lives. Each track is scored against YouTube candidates on normalized title, artist, and a duration tolerance, so it grabs the right recording instead of a remix or live cut, with multi-client and query-widening fallbacks when a search comes back empty. Around that: a 4-worker thread pool, 429-aware exponential backoff, an append-only JSONL manifest for resume across sessions, and cooperative cancellation.
 
-The suite runs 160+ pytest cases on every push across a 15-job matrix (3 OSes x Python 3.9-3.13), and releases ship [SLSA Build Level 3](https://slsa.dev) provenance, [CycloneDX](https://cyclonedx.org) SBOMs, and [Sigstore](https://www.sigstore.dev) signatures.`,
+The suite runs 650+ pytest cases on every push across a 15-job matrix (3 OSes x Python 3.11-3.15), and releases ship [SLSA Build Level 3](https://slsa.dev) provenance, [CycloneDX](https://cyclonedx.org) SBOMs, and [Sigstore](https://www.sigstore.dev) signatures.`,
     highlights: [
       "No-login track data from Spotify's `__NEXT_DATA__` embed blob, with recursive fallbacks that ride out A/B drift",
       "`spclient` API fallback past the ~100-track embed cap, recovering canonical order on 1000+ track playlists",
       "Right-recording matching on normalized title, artist, and duration tolerance, with query-widening on empty hits",
       "Built for long runs: 4-worker pool, 429-aware backoff, JSONL resume manifest, cooperative cancellation",
-      "Release rigor most side projects skip: 160+ tests on 15 jobs, plus [SLSA L3](https://slsa.dev) provenance, [CycloneDX](https://cyclonedx.org) SBOMs, and [Sigstore](https://www.sigstore.dev) signing",
+      "Release rigor most side projects skip: 650+ tests on 15 jobs, plus [SLSA L3](https://slsa.dev) provenance, [CycloneDX](https://cyclonedx.org) SBOMs, and [Sigstore](https://www.sigstore.dev) signing",
     ],
-    stack: ["Python", "PyQt5", "yt-dlp", "FFmpeg", "Mutagen", "pytest", "GitHub Actions", "SLSA / Sigstore", "Homebrew"],
+    stack: ["Python", "PyQt6", "yt-dlp", "FFmpeg", "Mutagen", "pytest", "GitHub Actions", "SLSA / Sigstore", "Homebrew"],
     links: {
       live: "https://sunnify-spotify-downloader.vercel.app/",
       repo: "https://github.com/sunnypatell/sunnify-spotify-downloader",
     },
-    image: "/assets/sunnify.webp",
+    image: "/assets/shots/sunnify.webp",
     featured: true,
     year: "2024",
     active: true,
@@ -364,7 +338,7 @@ The suite runs 160+ pytest cases on every push across a 15-job matrix (3 OSes x 
       {
         src: "https://img.shields.io/github/stars/sunnypatell/sunnify-spotify-downloader?style=flat&label=stars&color=d9663d&labelColor=15191c",
         alt: "GitHub stars",
-        href: "https://github.com/sunnypatell/sunnify-spotify-downloader/stargazers",
+        href: "https://github.com/sunnypatell/sunnify-spotify-downloader",
       },
       {
         src: "https://img.shields.io/github/downloads/sunnypatell/sunnify-spotify-downloader/total?style=flat&label=downloads&color=d9663d&labelColor=15191c",
@@ -383,14 +357,14 @@ The suite runs 160+ pytest cases on every push across a 15-job matrix (3 OSes x 
       "Netdash folds 40+ network engineering utilities into one web and desktop app: subnet and VLSM planning, IPv4/IPv6 calculators, multi-vendor config generation, IP-conflict detection, and DNS-over-HTTPS. Every calculation runs client-side with RFC-correct algorithms; the Electron build adds a Node.js backend for raw ICMP ping, traceroute, and port scanning that browsers can't do. Signed-in users get Firestore project sync with role-based sharing.",
     detail: `Network engineers stitch together a dozen disconnected utilities for routine work: subnetting, VLSM planning, config generation, DNS lookups, conflict detection. Netdash folds 40+ of them into one privacy-first app that runs in the browser or as a native desktop build.
 
-The hard part is correctness. The IP math is RFC-correct, not approximate: bitwise IPv4 subnetting with [RFC 3021](https://www.rfc-editor.org/rfc/rfc3021) /31 point-to-point handling, IPv6 expansion with longest-run zero compression and solicited-node multicast derivation, CIDR summarization with boundary alignment, and a first-fit-descending VLSM allocator that reports utilization and slack.
+The hard part is correctness. The IP math is RFC-correct, not approximate: bitwise IPv4 subnetting with [RFC 3021](https://www.rfc-editor.org/info/rfc3021/) /31 point-to-point handling, IPv6 expansion with longest-run zero compression and solicited-node multicast derivation, CIDR summarization with boundary alignment, and a first-fit-descending VLSM allocator that reports utilization and slack.
 
 The DNS engine speaks DNS-over-HTTPS to five providers, parsing both JSON and dns-message wire formats, with a TTL-aware LRU cache and DNSSEC AD-flag checks. RTT testing uses the Performance API for median, p95, and jitter.
 
 Browsers can't send raw ICMP, so the Electron build adds a Node.js backend behind a context-isolated IPC bridge, with hostname and port validation that blocks command injection before any shell call. Firestore rules enforce owner/editor/admin tiers and bar collaborators from changing ownership.`,
     highlights: [
-      "RFC-correct IP math: [RFC 3021](https://www.rfc-editor.org/rfc/rfc3021) /31 subnetting, IPv6 zero-compression, CIDR summarization, first-fit-descending VLSM",
-      "[DNS-over-HTTPS](https://www.rfc-editor.org/rfc/rfc8484) to 5 providers, JSON and wire-format parsing, TTL-aware LRU cache, [DNSSEC](https://www.rfc-editor.org/rfc/rfc4035) AD-flag checks",
+      "RFC-correct IP math: [RFC 3021](https://www.rfc-editor.org/info/rfc3021/) /31 subnetting, IPv6 zero-compression, CIDR summarization, first-fit-descending VLSM",
+      "[DNS-over-HTTPS](https://www.rfc-editor.org/info/rfc8484/) to 5 providers, JSON and wire-format parsing, TTL-aware LRU cache, [DNSSEC](https://www.rfc-editor.org/info/rfc4035/) AD-flag checks",
       "Native Electron backend over a context-isolated IPC bridge for real ICMP ping, traceroute, and port scans",
       "Hostname and port validation that blocks command injection before any shell call",
       "Firestore owner/editor/admin tiers; Cisco IOS and Aruba CX config generation; WCAG 2.2 AA",
@@ -543,13 +517,13 @@ export const certifications: Certification[] = [
     name: "IBM RAG and Agentic AI",
     issuer: "IBM",
     date: "2026",
-    url: "https://coursera.org/verify/professional-cert/S9ENFFEVMD37",
+    url: "https://www.coursera.org/account/accomplishments/professional-cert/S9ENFFEVMD37",
   },
   {
     name: "Microsoft Full-Stack Developer",
     issuer: "Microsoft",
     date: "2026",
-    url: "https://coursera.org/verify/professional-cert/MSK7DL3J65TJ",
+    url: "https://www.coursera.org/account/accomplishments/professional-cert/MSK7DL3J65TJ",
   },
   {
     name: "GH-300: GitHub Copilot",
@@ -582,11 +556,3 @@ export const certifications: Certification[] = [
     url: "https://www.coursera.org/account/accomplishments/specialization/certificate/82SZFUWF4B3T",
   },
 ];
-
-// no "Contact" here on purpose: the "Get in touch" button in the header already
-// goes to /contact, so a second link would be redundant.
-export const navLinks = [
-  { href: "/projects", label: "Projects" },
-  { href: "/work", label: "Work" },
-  { href: "/about", label: "About" },
-] as const;

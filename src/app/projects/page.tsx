@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container, Eyebrow } from "@/components/ui/primitives";
 import { RevealText } from "@/components/motion/reveal-text";
-import { Reveal } from "@/components/ui/reveal";
+import { Reveal, RiseIn } from "@/components/ui/reveal";
 import { Parallax } from "@/components/motion/parallax";
 import { ProjectWindow } from "@/components/ui/project-window";
 import { ProjectSignals, ActivePill } from "@/components/ui/project-signals";
@@ -15,8 +15,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Projects Sunny Patel has built and shipped end to end: a GPU verification tool published with a DOI, a resume screener thousands of people use, open-source developer tools, security work, and an independent research paper.",
-  alternates: { canonical: "/projects" },
+    "Projects by Sunny Patel, built and shipped end to end: a GPU verification tool with a DOI, a resume screener thousands use, a Wii party game, and a research paper.",
 };
 
 export default function ProjectsPage() {
@@ -40,106 +39,112 @@ export default function ProjectsPage() {
       </Container>
 
       <Container className="mt-20 space-y-28 sm:space-y-36">
-        {featuredProjects.map((p, i) => (
-          <Reveal key={p.slug}>
-            <article className="group grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-              <Parallax speed={0.95} className={cn(i % 2 === 1 && "lg:order-2")}>
-                <Link
-                  href={`/projects/${p.slug}`}
-                  aria-label={`${p.name} case study`}
-                  className="block"
-                >
-                  <ProjectWindow
-                    src={p.image}
-                    alt={`${p.name} screenshot`}
-                    url={WEB_PROJECTS.includes(p.slug) ? p.links.live : undefined}
-                    objectPosition={p.imagePosition}
-                    glow
-                  />
-                </Link>
-              </Parallax>
-
-              <div className={cn(i % 2 === 1 && "lg:order-1")}>
-                <div className="flex items-center gap-3 font-mono text-xs">
-                  <span className="text-ember tabular-nums">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-muted">{p.year}</span>
-                  {p.active && (
-                    <>
-                      <span className="h-px w-5 bg-line" />
-                      <ActivePill />
-                    </>
-                  )}
-                </div>
-                <Link href={`/projects/${p.slug}`} className="inline-block">
-                  <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-bone transition-colors group-hover:text-ember sm:text-3xl">
-                    {p.name}
-                  </h2>
-                </Link>
-                <p className="mt-1.5 font-mono text-sm text-muted">{p.tagline}</p>
-                {p.team && (
-                  <p className="mt-1 font-mono text-xs text-muted">{p.team}</p>
-                )}
-                <p className="mt-5 max-w-xl text-[0.97rem] leading-relaxed text-bone-dim">
-                  {p.summary}
-                </p>
-                <ul className="mt-6 flex flex-wrap gap-2 font-mono text-xs">
-                  {p.stack.slice(0, 6).map((s) => (
-                    <li key={s} className="rounded border border-line px-2.5 py-1 text-muted">
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-                <ProjectSignals metrics={p.metrics} badges={p.badges} className="mt-6" />
-                <div className="mt-7 flex flex-wrap items-center gap-6 font-mono text-sm">
+        {featuredProjects.map((p, i) => {
+          const Enter = i === 0 ? RiseIn : Reveal;
+          return (
+            <Enter key={p.slug}>
+              <article className="group grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+                <Parallax speed={0.95} className={cn(i % 2 === 1 && "lg:order-2")}>
                   <Link
                     href={`/projects/${p.slug}`}
-                    className="group/cs inline-flex items-center gap-1.5 text-ember transition-colors hover:text-ember-bright"
+                    aria-hidden // the heading beside it is the same link
+                    tabIndex={-1}
+                    className="block"
                   >
-                    Case study
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover/cs:-translate-y-0.5 group-hover/cs:translate-x-0.5" />
+                    <ProjectWindow
+                      src={p.image}
+                      sizes="(min-width: 1024px) 700px, 100vw"
+                      alt={`${p.name} screenshot`}
+                      url={WEB_PROJECTS.includes(p.slug) ? p.links.live : undefined}
+                      objectPosition={p.imagePosition}
+                      preload={i === 0}
+                      glow
+                    />
                   </Link>
-                  {p.links.live && (
-                    <a
-                      href={p.links.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-muted transition-colors hover:text-bone"
-                    >
-                      Live
-                    </a>
+                </Parallax>
+
+                <div className={cn(i % 2 === 1 && "lg:order-1")}>
+                  <div className="flex items-center gap-3 font-mono text-xs">
+                    <span className="text-ember tabular-nums">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-muted">{p.year}</span>
+                    {p.active && (
+                      <>
+                        <span className="h-px w-5 bg-line" />
+                        <ActivePill />
+                      </>
+                    )}
+                  </div>
+                  <Link href={`/projects/${p.slug}`} className="inline-block">
+                    <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-bone transition-colors group-hover:text-ember sm:text-3xl">
+                      {p.name}
+                    </h2>
+                  </Link>
+                  <p className="mt-1.5 font-mono text-sm text-muted">{p.tagline}</p>
+                  {p.team && (
+                    <p className="mt-1 font-mono text-xs text-muted">{p.team}</p>
                   )}
-                  {p.links.repo && (
-                    <a
-                      href={p.links.repo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-bone"
+                  <p className="mt-5 max-w-xl text-[0.97rem] leading-relaxed text-bone-dim">
+                    {p.summary}
+                  </p>
+                  <ul className="mt-6 flex flex-wrap gap-2 font-mono text-xs">
+                    {p.stack.slice(0, 6).map((s) => (
+                      <li key={s} className="rounded border border-line px-2.5 py-1 text-muted">
+                        {s}
+                      </li>
+                    ))}
+                  </ul>
+                  <ProjectSignals metrics={p.metrics} badges={p.badges} className="mt-6" />
+                  <div className="mt-7 flex flex-wrap items-center gap-6 font-mono text-sm">
+                    <Link
+                      href={`/projects/${p.slug}`}
+                      className="group/cs inline-flex items-center gap-1.5 text-ember transition-colors hover:text-ember-bright"
                     >
-                      <GithubIcon className="h-3.5 w-3.5" />
-                      Source
-                    </a>
-                  )}
-                  {p.links.docs && (
-                    <a
-                      href={p.links.docs}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-muted transition-colors hover:text-bone"
-                    >
-                      Docs
-                    </a>
-                  )}
+                      Case study
+                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover/cs:-translate-y-0.5 group-hover/cs:translate-x-0.5" />
+                    </Link>
+                    {p.links.live && (
+                      <a
+                        href={p.links.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted transition-colors hover:text-bone"
+                      >
+                        Live
+                      </a>
+                    )}
+                    {p.links.repo && (
+                      <a
+                        href={p.links.repo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-bone"
+                      >
+                        <GithubIcon className="h-3.5 w-3.5" />
+                        Source
+                      </a>
+                    )}
+                    {p.links.docs && (
+                      <a
+                        href={p.links.docs}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted transition-colors hover:text-bone"
+                      >
+                        Docs
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </article>
-          </Reveal>
-        ))}
+              </article>
+            </Enter>
+          );
+        })}
       </Container>
 
       <Container className="mt-32 border-t border-line pt-16">
-        <Eyebrow>research</Eyebrow>
+        <Eyebrow as="h2">research</Eyebrow>
         <p className="mt-6 max-w-xl text-[0.97rem] leading-relaxed text-bone-dim">
           Most students never write a research paper unaffiliated with any
           institution. I did: preregistered, reproducible end to end, with a real
@@ -153,13 +158,14 @@ export default function ProjectsPage() {
       </Container>
 
       <Container className="mt-28 border-t border-line pt-16">
-        <Eyebrow>more work</Eyebrow>
+        <Eyebrow as="h2">more work</Eyebrow>
         <div className="mt-10 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
           {rest.map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.06}>
               <Link href={`/projects/${p.slug}`} className="group block">
                 <ProjectWindow
                   src={p.image}
+                  sizes="(min-width: 1024px) 500px, (min-width: 640px) 50vw, 100vw"
                   alt={`${p.name} screenshot`}
                   url={WEB_PROJECTS.includes(p.slug) ? p.links.live : undefined}
                   objectPosition={p.imagePosition}
