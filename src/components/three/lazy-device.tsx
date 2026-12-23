@@ -59,12 +59,13 @@ export function LazyDevice({ poster }: { poster: string }) {
     };
   }, [mode]);
 
+  // cover, not contain: the live camera also scales with height
   const posterImg = (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={poster}
       alt="A 3D render of Sunny's desktop rig"
-      className="h-full w-full object-contain"
+      className="h-full w-full object-cover"
     />
   );
 
