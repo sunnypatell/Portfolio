@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   typedRoutes: true,
   transpilePackages: ["three"], // three ships untranspiled esm that drei pulls in
+  // every route is static and vercel resizes images itself, so its functions never load sharp
+  outputFileTracingExcludes: { "/*": ["node_modules/sharp/**/*", "node_modules/@img/**/*"] },
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 90], // 90 for the about portrait; next 16 gates non-default quality behind this allowlist
@@ -32,6 +34,7 @@ const nextConfig: NextConfig = {
       key: "Cache-Control",
       value: "public, max-age=31536000, immutable",
     };
+    const daily = { key: "Cache-Control", value: "public, max-age=86400" };
     return [
       { source: "/:path*", headers: securityHeaders },
       { source: "/assets/:path*", headers: [immutable] },
@@ -46,10 +49,10 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-      {
-        source: "/og-image.png",
-        headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
-      },
+      { source: "/og-image.png", headers: [daily] },
+      // the browser asks for these two again on every client navigation
+      { source: "/icon.svg", headers: [daily] },
+      { source: "/manifest.webmanifest", headers: [daily] },
     ];
   },
 };
