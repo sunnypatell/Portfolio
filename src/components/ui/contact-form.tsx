@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { send } from "@emailjs/browser";
 import { ArrowRight } from "lucide-react";
 import { ctaClass } from "@/components/ui/primitives";
 import { profile } from "@/content/profile";
@@ -8,8 +9,6 @@ import { profile } from "@/content/profile";
 const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
 const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
 const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
-
-const loadEmailjs = () => import("@emailjs/browser");
 
 // a stalled request never settles on its own
 const expire = (ms: number) =>
@@ -88,7 +87,6 @@ export function ContactForm() {
     setServerError("");
     try {
       // superset of common template var names so it maps to any emailjs template
-      const { send } = await loadEmailjs();
       const sent = send(
         SERVICE_ID,
         TEMPLATE_ID,
@@ -120,7 +118,6 @@ export function ContactForm() {
     <form
       onSubmit={onSubmit}
       onInput={onInput}
-      onFocus={() => void loadEmailjs().catch(() => {})} // warm by the time they hit send
       className="min-w-0 space-y-5"
       noValidate
     >
