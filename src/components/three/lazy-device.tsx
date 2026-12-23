@@ -1,14 +1,14 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useBrowserValue } from "@/lib/hooks";
 
 // chunk only loads when rendered, so low-power devices never download three
 const PcScene = dynamic(() => import("./pc-scene"), { ssr: false });
 
-// every capable device gets the live spinning 3d, reduced-motion included
-// (intentional: the hero spin is the brand, by owner's call)
+// reduced motion still gets the spinning 3d: it is the brand, by owner's call
 const capable = () => (navigator.hardwareConcurrency ?? 8) > 2;
 
 // a failed chunk, model or webgl context leaves the poster up instead of crashing the hero
@@ -73,12 +73,14 @@ export function LazyDevice({ poster }: { poster: string }) {
     >
       {/* the scene's first frame in the same pose and framing, so the handoff is invisible */}
       {!live && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <Image
           src={poster}
           alt=""
           width={1440}
           height={1440}
+          sizes="(min-width: 1024px) 80vh, 47vh"
+          quality={90}
+          loading="eager"
           className="absolute left-1/2 h-full w-auto max-w-none -translate-x-1/2 max-lg:scale-[1.17]"
         />
       )}
