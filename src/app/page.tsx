@@ -10,7 +10,7 @@ import { Magnetic } from "@/components/motion/magnetic";
 import {
   capabilities,
   experiences,
-  featuredProjects,
+  homeProjects,
   WEB_PROJECTS,
 } from "@/content/site";
 import { openGraph } from "@/lib/metadata";
@@ -47,7 +47,7 @@ export default function Home() {
           </div>
 
           <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredProjects.map((p, i) => (
+            {homeProjects.map((p, i) => (
               <Reveal key={p.slug} delay={i * 0.08}>
                 <Link href={`/projects/${p.slug}`} className="group block">
                   <ProjectWindow

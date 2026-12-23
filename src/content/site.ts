@@ -457,6 +457,11 @@ export const featuredProjects = projects
   .filter((p) => p.featured)
   .sort((a, b) => FEATURED_ORDER.indexOf(a.slug) - FEATURED_ORDER.indexOf(b.slug));
 
+// the landing grid is three wide, so it shows three of the featured projects
+const HOME_PROJECTS = ["basalt", "ats-screener", "sunnify"];
+
+export const homeProjects = featuredProjects.filter((p) => HOME_PROJECTS.includes(p.slug));
+
 export const research = {
   title: "When Semantic Caches Lie",
   subtitle:
