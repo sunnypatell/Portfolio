@@ -51,16 +51,5 @@
     "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "typescript": "^6"
-  },
-  "overrides": {
-    "eslint-plugin-import": {
-      "eslint": "$eslint"
-    },
-    "eslint-plugin-jsx-a11y": {
-      "eslint": "$eslint"
-    },
-    "eslint-plugin-react": {
-      "eslint": "$eslint"
-    }
   }
 }
