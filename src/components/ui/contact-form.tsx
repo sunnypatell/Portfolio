@@ -22,11 +22,16 @@ const field =
 const label = "font-mono text-[0.7rem] uppercase tracking-[0.18em] text-muted";
 const errCls = "mt-1.5 block font-mono text-[0.7rem] text-ember";
 
+// gmail names have six characters or more, and the listed domains take no mail; each would bounce the auto-reply
+const undeliverable =
+  /^[^@+]{1,5}(\+[^@]*)?@(gmail|googlemail)\.com$|@(example\.(com|net|org)|test\.com|company\.com)$/i;
+
 function validate(d: Record<string, string>): Errors {
   const e: Errors = {};
   if (!d.name?.trim()) e.name = "What should I call you?";
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email ?? ""))
     e.email = "A valid email so I can reply.";
+  else if (undeliverable.test(d.email)) e.email = "That address can't receive mail. Mind checking it?";
   if (!d.message?.trim()) e.message = "Add a line or two.";
   return e;
 }
