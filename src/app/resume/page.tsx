@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight, Download } from "lucide-react";
 import { Container, Eyebrow, ctaClass } from "@/components/ui/primitives";
+import page1 from "@/assets/resume-1.webp";
+import page2 from "@/assets/resume-2.webp";
 import { profile } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -12,7 +14,7 @@ export const metadata: Metadata = {
 
 // rendered page images, so it reads perfectly on every device (mobile inline-pdf
 // is unreliable). the real pdf is one tap away, named so shares show the right file.
-const PAGES = ["/assets/resume-1-v6.webp", "/assets/resume-2-v6.webp"];
+const PAGES = [page1, page2];
 
 export default function ResumePage() {
   return (
@@ -56,14 +58,12 @@ export default function ResumePage() {
         <div className="mx-auto mt-14 flex max-w-[840px] flex-col gap-8">
           {PAGES.map((src, i) => (
             <div
-              key={src}
+              key={src.src}
               className="overflow-hidden rounded-lg border border-line bg-white shadow-float"
             >
               <Image
                 src={src}
                 alt={`Sunny Patel resume, page ${i + 1}`}
-                width={1428}
-                height={1848}
                 sizes="(max-width: 880px) 100vw, 840px"
                 className="w-full"
                 preload={i === 0}
