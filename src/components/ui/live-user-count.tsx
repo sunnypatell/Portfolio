@@ -38,8 +38,8 @@ function Counter({ fallback }: { fallback: string }) {
     if (target == null || !el) return;
     let raf = 0;
     const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
         io.disconnect();
         const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const duration = still ? 0 : 2500;

@@ -28,8 +28,8 @@ export function Reveal({ children, className, delay = 0, y = 18 }: RevealProps) 
     if (!el) return;
     let animation: Animation | undefined;
     const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return; // a fast scroll batches several
         io.disconnect();
         const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         animation = el.animate(
