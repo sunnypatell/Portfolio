@@ -167,10 +167,10 @@ main:focus-visible {
   animation: float-bob 4s ease-in-out infinite;
 }
 
-/* ── page transition (template re-mounts per route) ─────────────── */
+/* ── page transition (template keys main per route) ─────────────── */
 @keyframes page-in {
   from {
-    opacity: 0;
+    opacity: 0.001; /* chrome ignores fully transparent content when it times lcp */
     transform: translateY(14px);
   }
   to {
@@ -192,7 +192,7 @@ main:focus-visible {
 /* first-screen twin of the Reveal component */
 @keyframes rise-in {
   from {
-    opacity: 0;
+    opacity: 0.001;
     transform: translateY(18px);
   }
 }

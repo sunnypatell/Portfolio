@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
 
 // public firestore document shared with the ats screener; readable without an api key
 const COUNTER_URL =
@@ -10,12 +9,7 @@ const COUNTER_URL =
 // one locale on server and client, matching the english copy around it
 const format = (n: number) => n.toLocaleString("en-US");
 
-// next reuses the subtree across [slug] params, so the path key replays the count per page
 export function LiveUserCount({ fallback }: { fallback: string }) {
-  return <Counter key={usePathname()} fallback={fallback} />;
-}
-
-function Counter({ fallback }: { fallback: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [target, setTarget] = useState<number | null>(null);
   const [failed, setFailed] = useState(false);
