@@ -83,6 +83,7 @@ function Palette({ onClose }: { onClose: () => void }) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const filtered = search(query);
+  const groups = [...new Set(filtered.map((c) => c.group))];
   const activeId = filtered[active]?.id;
 
   useScrollBlock(overlayRef, true);
@@ -146,7 +147,7 @@ function Palette({ onClose }: { onClose: () => void }) {
             onKeyDown={onKeyDown}
             role="combobox"
             aria-label="Search commands"
-            aria-expanded="true"
+            aria-expanded={filtered.length > 0}
             aria-controls="cmdk-list"
             aria-autocomplete="list"
             aria-activedescendant={activeId ? `cmdk-${activeId}` : undefined}
@@ -155,51 +156,55 @@ function Palette({ onClose }: { onClose: () => void }) {
           />
         </div>
 
+        <div role="status">
+          {filtered.length === 0 && (
+            <div className="px-5 py-8 text-center font-mono text-xs text-muted">No matches.</div>
+          )}
+        </div>
         <div
           id="cmdk-list"
           role="listbox"
           aria-label="Commands"
+          hidden={filtered.length === 0}
           data-overlay-scroll
           className="max-h-[50vh] overflow-y-auto overscroll-contain p-2"
         >
-          {filtered.length === 0 && (
-            <div className="px-3 py-6 text-center font-mono text-xs text-muted">
-              No matches.
-            </div>
-          )}
-          {filtered.map((c, i) => {
-            const showHeader = i === 0 || filtered[i - 1].group !== c.group;
-            const isActive = i === active;
-            return (
-              <div key={c.id}>
-                {showHeader && (
-                  <div className="px-3 pb-1 pt-3 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted">
-                    {c.group}
-                  </div>
-                )}
-                <button
-                  type="button"
-                  id={`cmdk-${c.id}`}
-                  role="option"
-                  tabIndex={-1}
-                  aria-selected={isActive}
-                  onMouseMove={() => setActive(i)}
-                  onClick={() => void run(c)}
-                  className={cn(
-                    "flex w-full items-center justify-between rounded-md px-3 py-2 text-left font-mono text-sm transition-colors",
-                    isActive ? "bg-ember/15 text-bone" : "text-bone-dim"
-                  )}
-                >
-                  <span>{c.label}</span>
-                  {isActive && (
-                    <span aria-hidden className="text-[0.7rem] text-ember">
-                      &#9166;
-                    </span>
-                  )}
-                </button>
+          {groups.map((group) => (
+            <div key={group} role="group" aria-label={group}>
+              <div
+                aria-hidden
+                className="px-3 pb-1 pt-3 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted"
+              >
+                {group}
               </div>
-            );
-          })}
+              {filtered.map(
+                (c, i) =>
+                  c.group === group && (
+                    <button
+                      key={c.id}
+                      type="button"
+                      id={`cmdk-${c.id}`}
+                      role="option"
+                      tabIndex={-1}
+                      aria-selected={i === active}
+                      onMouseMove={() => setActive(i)}
+                      onClick={() => void run(c)}
+                      className={cn(
+                        "flex w-full items-center justify-between rounded-md px-3 py-2 text-left font-mono text-sm transition-colors",
+                        i === active ? "bg-ember/15 text-bone" : "text-bone-dim"
+                      )}
+                    >
+                      <span>{c.label}</span>
+                      {i === active && (
+                        <span aria-hidden className="text-[0.7rem] text-ember">
+                          &#9166;
+                        </span>
+                      )}
+                    </button>
+                  )
+              )}
+            </div>
+          ))}
         </div>
 
         <div className="flex items-center gap-4 border-t border-line px-4 py-2 font-mono text-[0.62rem] text-muted [&_kbd]:rounded [&_kbd]:border [&_kbd]:border-line [&_kbd]:px-1 [&_kbd]:py-0.5">

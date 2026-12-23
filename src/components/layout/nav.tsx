@@ -75,7 +75,7 @@ export function Nav() {
       )}
     >
       <nav className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6 sm:px-10">
-        <Link href="/" className="font-mono text-sm text-bone" aria-label="Home">
+        <Link href="/" className="font-mono text-sm text-bone">
           sunny<span className="text-ember">.</span>patel
         </Link>
 
@@ -123,6 +123,7 @@ export function Nav() {
             <Search className="h-3.5 w-3.5 shrink-0 transition-colors group-hover:text-ember" />
             <span className="hidden lg:inline">Search</span>
             <kbd
+              aria-hidden
               className="ml-auto rounded border border-line bg-ink/50 px-1.5 py-0.5 text-[0.65rem] leading-none text-muted"
             >
               {mac ? "⌘K" : "Ctrl K"}

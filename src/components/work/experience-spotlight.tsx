@@ -9,11 +9,12 @@ export function ExperienceSpotlight() {
   const [active, setActive] = useState<number | null>(null);
 
   return (
-    <div onMouseLeave={() => setActive(null)} className="border-t border-line">
+    <div onPointerLeave={() => setActive(null)} className="border-t border-line">
       {experiences.map((e, i) => (
         <article
           key={e.company + e.start}
-          onMouseEnter={() => setActive(i)}
+          // a tap has no leave event, so only a real hover may dim the rest
+          onPointerEnter={(ev) => ev.pointerType === "mouse" && setActive(i)}
           className={cn(
             "grid gap-5 border-b border-line py-9 transition-[opacity,transform] duration-300 ease-[var(--ease-premium)] md:grid-cols-[210px_1fr] md:gap-10",
             active !== null && active !== i ? "opacity-40" : "opacity-100",

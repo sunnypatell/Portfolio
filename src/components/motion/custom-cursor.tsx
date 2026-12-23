@@ -16,18 +16,30 @@ export function CustomCursor() {
   useEffect(() => {
     if (!enabled || !dot.current || !ring.current) return;
 
-    document.documentElement.classList.add("cursor-active");
-    gsap.set([dot.current, ring.current], { xPercent: -50, yPercent: -50 });
+    const parts = [dot.current, ring.current];
+    gsap.set(parts, { xPercent: -50, yPercent: -50, visibility: "hidden" });
     const dx = gsap.quickTo(dot.current, "x", { duration: 0.12, ease: "power3" });
     const dy = gsap.quickTo(dot.current, "y", { duration: 0.12, ease: "power3" });
     const rx = gsap.quickTo(ring.current, "x", { duration: 0.4, ease: "power3" });
     const ry = gsap.quickTo(ring.current, "y", { duration: 0.4, ease: "power3" });
 
-    const move = (e: PointerEvent) => {
-      dx(e.clientX);
-      dy(e.clientY);
-      rx(e.clientX);
-      ry(e.clientY);
+    // the pointer's position is unknown until it moves, so appear there instead of flying in
+    let shown = false;
+    const move = ({ clientX: x, clientY: y }: PointerEvent) => {
+      if (!shown) {
+        shown = true;
+        document.documentElement.classList.add("cursor-active");
+        gsap.set(parts, { visibility: "visible" });
+        dx(x, x);
+        dy(y, y);
+        rx(x, x);
+        ry(y, y);
+        return;
+      }
+      dx(x);
+      dy(y);
+      rx(x);
+      ry(y);
     };
     const over = (e: PointerEvent) => {
       const hit = (e.target as Element)?.closest?.("a,button,[data-cursor]");
