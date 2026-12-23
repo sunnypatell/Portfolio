@@ -54,7 +54,7 @@ export default function ProjectsPage() {
                     <ProjectWindow
                       src={p.image}
                       sizes="(min-width: 1024px) 700px, 100vw"
-                      alt={`${p.name} screenshot`}
+                      alt={p.imageAlt ?? `${p.name} screenshot`}
                       url={WEB_PROJECTS.includes(p.slug) ? p.links.live : undefined}
                       objectPosition={p.imagePosition}
                       preload={i === 0}
@@ -166,7 +166,7 @@ export default function ProjectsPage() {
                 <ProjectWindow
                   src={p.image}
                   sizes="(min-width: 1024px) 500px, (min-width: 640px) 50vw, 100vw"
-                  alt={`${p.name} screenshot`}
+                  alt={p.imageAlt ?? `${p.name} screenshot`}
                   url={WEB_PROJECTS.includes(p.slug) ? p.links.live : undefined}
                   objectPosition={p.imagePosition}
                 />
