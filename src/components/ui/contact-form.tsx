@@ -53,6 +53,7 @@ export function ContactForm() {
   function onInput(e: React.InputEvent<HTMLFormElement>) {
     const { name } = e.target as HTMLInputElement;
     if (name in errors) setErrors((prev) => ({ ...prev, [name]: undefined }));
+    if (status === "sent") setStatus("idle"); // a second message can follow the first
   }
 
   async function onSubmit(e: React.SubmitEvent<HTMLFormElement>) {

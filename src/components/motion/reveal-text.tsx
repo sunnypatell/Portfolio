@@ -40,12 +40,12 @@ export function RevealText({
       const el = ref.current;
       if (!el) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      if (hydrating && readAlready()) return; // never hide text someone may be reading
 
       let split: SplitText | undefined;
       let gone = false;
       const run = () => {
         if (gone) return; // the visitor left while fonts were loading
+        if (hydrating && readAlready()) return; // never hide text someone may be reading
         split = SplitText.create(el, {
           type: "lines",
           mask: "lines",

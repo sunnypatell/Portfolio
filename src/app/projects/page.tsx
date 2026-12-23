@@ -53,7 +53,7 @@ export default function ProjectsPage() {
                   >
                     <ProjectWindow
                       src={p.image}
-                      sizes="(min-width: 1024px) 564px, 100vw"
+                      sizes="(min-width: 1024px) 700px, 100vw"
                       alt={`${p.name} screenshot`}
                       url={WEB_PROJECTS.includes(p.slug) ? p.links.live : undefined}
                       objectPosition={p.imagePosition}
@@ -165,7 +165,7 @@ export default function ProjectsPage() {
               <Link href={`/projects/${p.slug}`} className="group block">
                 <ProjectWindow
                   src={p.image}
-                  sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
+                  sizes="(min-width: 1024px) 500px, (min-width: 640px) 50vw, 100vw"
                   alt={`${p.name} screenshot`}
                   url={WEB_PROJECTS.includes(p.slug) ? p.links.live : undefined}
                   objectPosition={p.imagePosition}

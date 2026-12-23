@@ -12,12 +12,14 @@ export const metadata: Metadata = {
   twitter: null,
 };
 
-// next bundles this page into every route, so it skips the <Image> runtime and its preload
+// next bundles this page into every route, so it skips the <Image> runtime
 const { props: bitmoji } = getImageProps({
   src: "/assets/thinking-bitmoji.webp",
   alt: "Sunny, thinking it over",
   width: 300,
   height: 300,
+  loading: "eager",
+  fetchPriority: "high",
   className: "mx-auto w-40 select-none sm:w-full sm:max-w-[280px]",
 });
 
@@ -51,8 +53,11 @@ export default function NotFound() {
         </div>
 
         <div className="order-first sm:order-last">
-          {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-          <img {...bitmoji} />
+          {/* inside <picture>, react skips the preload it would otherwise add to every route */}
+          <picture>
+            {/* eslint-disable-next-line jsx-a11y/alt-text */}
+            <img {...bitmoji} />
+          </picture>
         </div>
       </Container>
     </div>
