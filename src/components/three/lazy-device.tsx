@@ -7,46 +7,51 @@ import { useBrowserValue } from "@/lib/hooks";
 // chunk only loads when rendered, so low-power devices never download three
 const PcScene = dynamic(() => import("./pc-scene"), { ssr: false });
 
-// the poster is just a fallback now: genuinely weak hardware here, plus a webgl/chunk
-// load failure via the boundary below. every capable device gets the live spinning 3d,
-// reduced-motion included (intentional: the hero spin is the brand, by owner's call).
-function heroMode() {
-  return (navigator.hardwareConcurrency ?? 8) <= 2 ? "static" : "3d";
-}
+// every capable device gets the live spinning 3d, reduced-motion included
+// (intentional: the hero spin is the brand, by owner's call)
+const capable = () => (navigator.hardwareConcurrency ?? 8) > 2;
 
-// if the 3d chunk or webgl context fails, show the poster instead of crashing the hero
+// a failed chunk, model or webgl context leaves the poster up instead of crashing the hero
 class SceneBoundary extends Component<
-  { fallback: ReactNode; children: ReactNode },
+  { onError: () => void; children: ReactNode },
   { failed: boolean }
 > {
   override state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
   }
+  override componentDidCatch() {
+    this.props.onError();
+  }
   override render() {
-    return this.state.failed ? this.props.fallback : this.props.children;
+    return this.state.failed ? null : this.props.children;
   }
 }
 
 // reserved-height parent + absolute fill so mounting the canvas never shifts layout
 export function LazyDevice({ poster }: { poster: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const mode = useBrowserValue<"loading" | "static" | "3d">(heroMode, "loading");
+  const enabled = useBrowserValue(capable, false);
   const [show, setShow] = useState(false);
   const [active, setActive] = useState(true);
+  const [live, setLive] = useState(false);
   // phones drop webgl contexts in the background: rebuild once, then settle for the poster
   const [losses, setLosses] = useState(0);
-  const onLost = useCallback(() => setLosses((n) => n + 1), []);
+  const onLive = useCallback(() => setLive(true), []);
+  const onLost = useCallback(() => {
+    setLive(false);
+    setLosses((n) => n + 1);
+  }, []);
 
   useEffect(() => {
-    if (mode !== "3d" || !ref.current) return;
+    if (!enabled || !ref.current) return;
     const el = ref.current;
     let inView = false;
     const recompute = () => setActive(inView && !document.hidden);
     const io = new IntersectionObserver(
-      ([entry]) => {
-        inView = entry.isIntersecting;
-        if (entry.isIntersecting) setShow(true);
+      (entries) => {
+        inView = entries.at(-1)?.isIntersecting ?? false;
+        if (inView) setShow(true);
         recompute();
       },
       { rootMargin: "200px 0px" }
@@ -57,24 +62,29 @@ export function LazyDevice({ poster }: { poster: string }) {
       io.disconnect();
       document.removeEventListener("visibilitychange", recompute);
     };
-  }, [mode]);
-
-  // cover, not contain: the live camera also scales with height
-  const posterImg = (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={poster}
-      alt="A 3D render of Sunny's desktop rig"
-      className="h-full w-full object-cover"
-    />
-  );
+  }, [enabled]);
 
   return (
-    <div ref={ref} className="absolute inset-0">
-      {(mode === "static" || losses > 1) && posterImg}
-      {mode === "3d" && show && losses < 2 && (
-        <SceneBoundary fallback={posterImg}>
-          <PcScene key={losses} active={active} onLost={onLost} />
+    <div
+      ref={ref}
+      role="img"
+      aria-label="A 3D render of Sunny's desktop rig"
+      className="absolute inset-0"
+    >
+      {/* the scene's first frame in the same pose and framing, so the handoff is invisible */}
+      {!live && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={poster}
+          alt=""
+          width={1440}
+          height={1440}
+          className="absolute left-1/2 h-full w-auto max-w-none -translate-x-1/2 max-lg:scale-[1.17]"
+        />
+      )}
+      {enabled && show && losses < 2 && (
+        <SceneBoundary onError={onLost}>
+          <PcScene key={losses} active={active} live={live} onLive={onLive} onLost={onLost} />
         </SceneBoundary>
       )}
     </div>

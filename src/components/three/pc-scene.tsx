@@ -8,37 +8,39 @@ import {
   Vignette,
   BrightnessContrast,
 } from "@react-three/postprocessing";
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
-import type { Group, Mesh } from "three";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { Texture, type Group, type Mesh } from "three";
 
 const MODEL_URL = "/models/retro_computer.glb?v=6"; // swap this one path to use a different rig
 
-function Model({ scale }: { scale: number }) {
+function Model({ scale, onLive }: { scale: number; onLive: () => void }) {
   const ref = useRef<Group>(null);
   const { scene } = useGLTF(MODEL_URL, false); // meshopt only, so skip the draco decoder
 
-  // sketchfab ships every material as alphaMode BLEND (renders see-through); force opaque + depth write
-  useMemo(() => {
-    scene.traverse((o) => {
-      const mesh = o as Mesh;
-      if (!mesh.isMesh) return;
-      const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-      mats.forEach((m) => {
-        if (!m) return;
-        m.transparent = false;
-        m.depthWrite = true;
-        m.alphaTest = 0;
-        m.needsUpdate = true;
-      });
-    });
-  }, [scene]);
+  // the gltf cache outlives this canvas; dispose so it stops holding on to the old renderer
+  useEffect(
+    () => () =>
+      scene.traverse((o) => {
+        const mesh = o as Mesh;
+        if (!mesh.isMesh) return;
+        mesh.geometry.dispose();
+        for (const material of [mesh.material].flat()) {
+          for (const value of Object.values(material)) if (value instanceof Texture) value.dispose();
+          material.dispose();
+        }
+      }),
+    [scene]
+  );
+
   // gentle idle drift so the crt screen stays readable instead of spinning away.
   // own timer: the r3f clock restarts whenever the frameloop resumes, which would snap the pose
   const elapsed = useRef(0);
+  const frames = useRef(0);
   useFrame((_, delta) => {
     const g = ref.current;
     if (!g) return;
     const t = (elapsed.current += Math.min(delta, 0.1));
+    if (++frames.current === 2) onLive(); // the first frame is on the canvas by now
     g.rotation.y = 4.4 + Math.sin(t * 0.6) * 0.1;
     g.rotation.x = -0.03 + Math.sin(t * 0.46) * 0.025;
   });
@@ -62,7 +64,17 @@ function ContextLossGuard({ onLost }: { onLost: () => void }) {
 }
 
 // transparent canvas; warm key + cool rim grade it into the theme, bloom lifts the crt glow
-export default function PcScene({ active, onLost }: { active: boolean; onLost: () => void }) {
+export default function PcScene({
+  active,
+  live,
+  onLive,
+  onLost,
+}: {
+  active: boolean;
+  live: boolean;
+  onLive: () => void;
+  onLost: () => void;
+}) {
   // touch devices get the idle sway only, so a swipe scrolls the page instead of
   // grabbing the model; mouse-drag orbit stays on pointer-fine desktops. slightly
   // bigger model on phones now that the mobile hero has the room.
@@ -73,8 +85,10 @@ export default function PcScene({ active, onLost }: { active: boolean; onLost: (
     <Canvas
       frameloop={active ? "always" : "never"}
       dpr={[1, 1.6]}
-      // no msaa here: the scene renders into the composer, so the canvas only receives a flat quad
-      gl={{ antialias: false, powerPreference: "high-performance", alpha: true }}
+      style={{ visibility: live ? "visible" : "hidden" }}
+      // the composer owns the real render target, so the canvas needs no msaa or depth.
+      // software rendering crawls at a few fps, so those machines keep the poster
+      gl={{ antialias: false, depth: false, failIfMajorPerformanceCaveat: true }}
       camera={{ position: [0, 2.59, 9.67], fov: 28 }} // starts at the lower tilt (min polar)
       onCreated={({ gl }) => {
         // let a vertical swipe scroll the page instead of being eaten by the canvas
@@ -88,7 +102,7 @@ export default function PcScene({ active, onLost }: { active: boolean; onLost: (
       <pointLight position={[0, 1, 7]} intensity={22} color="#ffb27a" />
 
       <Suspense fallback={null}>
-        <Model scale={scale} />
+        <Model scale={scale} onLive={onLive} />
       </Suspense>
 
       {!isTouch && (
@@ -101,7 +115,7 @@ export default function PcScene({ active, onLost }: { active: boolean; onLost: (
         />
       )}
 
-      <EffectComposer multisampling={0} enableNormalPass={false}>
+      <EffectComposer multisampling={0}>
         <BrightnessContrast brightness={-0.01} contrast={0.06} />
         <Bloom mipmapBlur intensity={0.7} luminanceThreshold={0.6} luminanceSmoothing={0.25} />
         <Vignette eskil={false} offset={0.3} darkness={0.8} />
