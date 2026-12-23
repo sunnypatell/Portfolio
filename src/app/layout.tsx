@@ -4,8 +4,9 @@ import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/providers";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
+import { CommandPalette } from "@/components/ui/command-palette";
 import { JsonLd, personId } from "@/components/ui/json-ld";
-import { ogImage, profile, research, siteUrl } from "@/content/site";
+import { ogImage, profile, projects, research, siteUrl } from "@/content/site";
 import { openGraph } from "@/lib/metadata";
 import "./globals.css";
 
@@ -96,6 +97,13 @@ const structuredData = {
   ],
 };
 
+// just the searchable text, so the browser never downloads every case study
+const searchable = projects.map((p) => ({
+  slug: p.slug,
+  name: p.name,
+  keywords: `${p.oneLiner} ${p.stack.join(" ")}`,
+}));
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -115,6 +123,7 @@ export default function RootLayout({
           {children}
           <Footer />
         </Providers>
+        <CommandPalette projects={searchable} paper={research.title} />
         <Analytics />
       </body>
     </html>
