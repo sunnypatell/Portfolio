@@ -151,7 +151,9 @@ body {
   }
 }
 .page-enter {
-  animation: page-in 0.6s var(--ease-premium) both;
+  isolation: isolate; /* keeps the -z-10 glows above the body background */
+  /* backwards, not both: a retained transform would capture position: fixed descendants */
+  animation: page-in 0.6s var(--ease-premium) backwards;
 }
 @media (prefers-reduced-motion: reduce) {
   .page-enter {

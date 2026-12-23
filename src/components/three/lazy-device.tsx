@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { Component, useEffect, useRef, useState, type ReactNode } from "react";
+import { useBrowserValue } from "@/lib/hooks";
 
 // chunk only loads when rendered, so low-power devices never download three
 const PcScene = dynamic(() => import("./pc-scene"), { ssr: false });
@@ -9,8 +10,8 @@ const PcScene = dynamic(() => import("./pc-scene"), { ssr: false });
 // the poster is just a fallback now: genuinely weak hardware here, plus a webgl/chunk
 // load failure via the boundary below. every capable device gets the live spinning 3d,
 // reduced-motion included (intentional: the hero spin is the brand, by owner's call).
-function lowPower() {
-  return (navigator.hardwareConcurrency ?? 8) <= 2;
+function heroMode() {
+  return (navigator.hardwareConcurrency ?? 8) <= 2 ? "static" : "3d";
 }
 
 // if the 3d chunk or webgl context fails, show the poster instead of crashing the hero
@@ -30,11 +31,9 @@ class SceneBoundary extends Component<
 // reserved-height parent + absolute fill so mounting the canvas never shifts layout
 export function LazyDevice({ poster }: { poster: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [mode, setMode] = useState<"loading" | "static" | "3d">("loading");
+  const mode = useBrowserValue<"loading" | "static" | "3d">(heroMode, "loading");
   const [show, setShow] = useState(false);
   const [active, setActive] = useState(true);
-
-  useEffect(() => setMode(lowPower() ? "static" : "3d"), []);
 
   useEffect(() => {
     if (mode !== "3d" || !ref.current) return;

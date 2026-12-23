@@ -6,7 +6,7 @@ import { Search } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { cn } from "@/lib/utils";
-import { useScrollBlock } from "@/lib/hooks";
+import { useBrowserValue, useMediaQuery, useScrollBlock } from "@/lib/hooks";
 import { navLinks, profile } from "@/content/site";
 import { Magnetic } from "@/components/motion/magnetic";
 
@@ -15,7 +15,9 @@ export function Nav() {
   const lenis = useLenis();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [mac, setMac] = useState(true);
+  const desktop = useMediaQuery("(min-width: 48rem)");
+  // label the command-menu shortcut for the actual platform
+  const mac = useBrowserValue(() => /mac/i.test(navigator.userAgent), true);
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
@@ -27,11 +29,12 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // label the command-menu shortcut for the actual platform
-  useEffect(() => setMac(/mac/i.test(navigator.userAgent)), []);
-
-  // close on route change
-  useEffect(() => setOpen(false), [pathname]);
+  // a new route, or the desktop nav taking over, always closes the menu
+  const [seen, setSeen] = useState({ pathname, desktop });
+  if (seen.pathname !== pathname || seen.desktop !== desktop) {
+    setSeen({ pathname, desktop });
+    setOpen(false);
+  }
 
   // escape to close, returning focus to the toggle
   useEffect(() => {
@@ -120,7 +123,6 @@ export function Nav() {
             <Search className="h-3.5 w-3.5 shrink-0 transition-colors group-hover:text-ember" />
             <span className="hidden lg:inline">Search</span>
             <kbd
-              suppressHydrationWarning
               className="ml-auto rounded border border-line bg-ink/50 px-1.5 py-0.5 text-[0.65rem] leading-none text-muted"
             >
               {mac ? "⌘K" : "Ctrl K"}
@@ -150,7 +152,7 @@ export function Nav() {
             onClick={() => setOpen((v) => !v)}
             className="relative -mr-2 inline-flex h-11 w-11 items-center justify-center text-bone active:text-ember md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open ? "true" : "false"}
+            aria-expanded={open}
             aria-controls="mobile-menu"
           >
             <span aria-hidden className="relative block h-4 w-5">
@@ -191,6 +193,10 @@ export function Nav() {
 
       <div
         id="mobile-menu"
+        inert={!open}
+        onClick={(e) => {
+          if ((e.target as Element).closest("a")) setOpen(false);
+        }}
         className={cn(
           "grid overflow-hidden border-t bg-ink/95 backdrop-blur-md transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-premium)] md:hidden",
           open

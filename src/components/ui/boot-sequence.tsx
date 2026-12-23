@@ -22,30 +22,19 @@ const TOTAL = STARTS[STARTS.length - 1] + SCRIPT[SCRIPT.length - 1].t.length;
 // animation never shifts page layout. decorative -> aria-hidden.
 export function BootSequence() {
   const reduce = usePrefersReducedMotion();
-  const [typed, setTyped] = useState(reduce ? TOTAL : 0);
-  const [cycle, setCycle] = useState(0);
+  const [count, setCount] = useState(0);
+  const typed = reduce ? TOTAL : count;
 
   useEffect(() => {
-    if (reduce) {
-      setTyped(TOTAL);
-      return;
-    }
+    if (reduce) return;
     let n = 0;
-    setTyped(0);
-    let restart: ReturnType<typeof setTimeout>;
-    const id = setInterval(() => {
-      n += 1;
-      setTyped(n);
-      if (n >= TOTAL) {
-        clearInterval(id);
-        restart = setTimeout(() => setCycle((c) => c + 1), 2800);
-      }
+    let id = setTimeout(function type() {
+      n = n < TOTAL ? n + 1 : 0;
+      setCount(n);
+      id = setTimeout(type, n < TOTAL ? 34 : 2800);
     }, 34);
-    return () => {
-      clearInterval(id);
-      clearTimeout(restart);
-    };
-  }, [reduce, cycle]);
+    return () => clearTimeout(id);
+  }, [reduce]);
 
   return (
     <div

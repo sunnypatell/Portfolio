@@ -1,20 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { useMediaQuery, usePrefersReducedMotion } from "@/lib/hooks";
 
 // fine-pointer-only cursor: instant dot + lagging ring that grows over interactive targets
 export function CustomCursor() {
-  const [enabled, setEnabled] = useState(false);
+  const fine = useMediaQuery("(pointer: fine)");
+  const reduced = usePrefersReducedMotion();
+  const enabled = fine && !reduced;
   const dot = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setEnabled(
-      window.matchMedia("(pointer: fine)").matches &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    );
-  }, []);
 
   // runs only after the elements actually mount (enabled flips -> they render)
   useEffect(() => {

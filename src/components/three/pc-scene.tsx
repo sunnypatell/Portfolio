@@ -8,7 +8,7 @@ import {
   Vignette,
   BrightnessContrast,
 } from "@react-three/postprocessing";
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useMemo, useRef, useState } from "react";
 import type { Group, Mesh } from "three";
 
 const MODEL_URL = "/models/retro_computer.glb?v=5"; // swap this one path to use a different rig
@@ -55,12 +55,8 @@ export default function PcScene({ active = true }: { active?: boolean }) {
   // touch devices get the idle sway only, so a swipe scrolls the page instead of
   // grabbing the model; mouse-drag orbit stays on pointer-fine desktops. slightly
   // bigger model on phones now that the mobile hero has the room.
-  const [isTouch, setIsTouch] = useState(false);
-  const [scale, setScale] = useState(1.3);
-  useEffect(() => {
-    setIsTouch(window.matchMedia("(any-pointer: coarse)").matches);
-    setScale(window.matchMedia("(max-width: 1024px)").matches ? 1.5 : 1.3);
-  }, []);
+  const [isTouch] = useState(() => window.matchMedia("(any-pointer: coarse)").matches);
+  const [scale] = useState(() => (window.matchMedia("(max-width: 1024px)").matches ? 1.5 : 1.3));
 
   return (
     <Canvas

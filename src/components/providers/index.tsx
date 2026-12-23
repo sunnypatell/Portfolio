@@ -9,12 +9,11 @@ import { CommandPalette } from "@/components/ui/command-palette";
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
-      <SmoothScroll>
-        <ScrollResetOnRoute />
-        <CustomCursor />
-        {children}
-        <CommandPalette />
-      </SmoothScroll>
+      <SmoothScroll />
+      <ScrollResetOnRoute />
+      <CustomCursor />
+      {children}
+      <CommandPalette />
     </MotionConfig>
   );
 }
