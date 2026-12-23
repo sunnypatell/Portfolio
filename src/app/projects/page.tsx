@@ -32,9 +32,9 @@ export default function ProjectsPage() {
           Things I&apos;ve built, end to end.
         </RevealText>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-bone-dim">
-          Apps real people use, systems work that goes down to the machine code, and
-          an independent research paper, each one shipped and documented. Open any
-          project for the full story.
+          Apps real people use, systems work that goes down to the machine code, a
+          whole game for the Wii, and an independent research paper, each one shipped
+          and documented. Open any project for the full story.
         </p>
       </Container>
 
@@ -53,7 +53,7 @@ export default function ProjectsPage() {
                   >
                     <ProjectWindow
                       src={p.image}
-                      sizes="(min-width: 1024px) 700px, 100vw"
+                      sizes="(min-width: 1024px) 600px, 100vw"
                       alt={p.imageAlt ?? `${p.name} screenshot`}
                       url={WEB_PROJECTS.includes(p.slug) ? p.links.live : undefined}
                       objectPosition={p.imagePosition}
@@ -159,13 +159,13 @@ export default function ProjectsPage() {
 
       <Container className="mt-28 border-t border-line pt-16">
         <Eyebrow as="h2">more work</Eyebrow>
-        <div className="mt-10 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-x-10 gap-y-16 sm:grid-cols-2">
           {rest.map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.06}>
               <Link href={`/projects/${p.slug}`} className="group block">
                 <ProjectWindow
                   src={p.image}
-                  sizes="(min-width: 1024px) 500px, (min-width: 640px) 50vw, 100vw"
+                  sizes="(min-width: 1024px) 600px, (min-width: 640px) 50vw, 100vw"
                   alt={p.imageAlt ?? `${p.name} screenshot`}
                   url={WEB_PROJECTS.includes(p.slug) ? p.links.live : undefined}
                   objectPosition={p.imagePosition}
