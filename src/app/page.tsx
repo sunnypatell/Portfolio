@@ -52,7 +52,7 @@ export default function Home() {
                 <Link href={`/projects/${p.slug}`} className="group block">
                   <ProjectWindow
                     src={p.image}
-                    sizes="(min-width: 640px) 50vw, 100vw"
+                    sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
                     alt={`${p.name} screenshot`}
                     url={WEB_PROJECTS.includes(p.slug) ? p.links.live : undefined}
                     objectPosition={p.imagePosition}
