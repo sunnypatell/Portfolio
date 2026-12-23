@@ -143,7 +143,7 @@ export default async function ProjectDetail({ params }: Props) {
               <ProjectWindow
                 src={p.image}
                 sizes="(min-width: 1060px) 980px, 100vw"
-                alt={`${p.name} screenshot`}
+                alt={p.imageAlt ?? `${p.name} screenshot`}
                 url={WEB_PROJECTS.includes(p.slug) ? p.links.live : undefined}
                 objectPosition={p.imagePosition}
                 glow

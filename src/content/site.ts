@@ -120,6 +120,7 @@ export type Project = {
   stack: string[];
   links: { live?: string; repo?: string; docs?: string };
   image: string;
+  imageAlt?: string; // set when the image is not a screenshot
   imagePosition?: string; // tailwind object-position class for shots that aren't top-anchored
   featured: boolean;
   year: string;
@@ -255,7 +256,7 @@ The processor has its own traps. It has no square root instruction, so roots sta
 
 There is too much here to check by hand, so the game plays itself. A Python harness boots a build in the [Dolphin](https://github.com/dolphin-emu/dolphin) emulator on a hidden desktop and runs [89 scenarios](https://github.com/sunnypatell/pebble-isle/blob/main/tools/regress.py): every minigame with four players, against hard opponents, in 4:3, twice on one seed to prove the result is identical, and again to prove it hands its memory back. A match fails if it goes over budget, draws text where an older TV would crop it, or falls silent for more than a second and a half.
 
-**It has not run on a real Wii yet.** Everything here was measured in Dolphin, whose CPU timing is only an estimate, so the limit is set at an average of 6 ms out of a 16.7 ms frame to leave room. The screenshot is also rendered well above the console's own resolution. The [compatibility notes](https://github.com/sunnypatell/pebble-isle/blob/main/docs/COMPATIBILITY.md) list what still has to be checked on hardware. Pebble Isle is an independent project, not affiliated with or endorsed by Nintendo.`,
+**It has not run on a real Wii yet.** Everything here was measured in Dolphin, whose CPU timing is only an estimate, so the limit is set at an average of 6 ms out of a 16.7 ms frame to leave room. The shots on the box are also rendered well above the console's own resolution. The [compatibility notes](https://github.com/sunnypatell/pebble-isle/blob/main/docs/COMPATIBILITY.md) list what still has to be checked on hardware. Pebble Isle is an independent project, not affiliated with or endorsed by Nintendo.`,
     highlights: [
       "No audio files: instruments and 88 sound effects are synthesized as the game starts, and 17 songs written as chord charts in the source are mixed live at 48 kHz on their own thread",
       "Meshes are built in code and joined into strips, 1.3 vertices a triangle instead of 3, which cut the island's geometry from 7.2 to 3.1 MB",
@@ -268,7 +269,8 @@ There is too much here to check by hand, so the game plays itself. A Python harn
       repo: "https://github.com/sunnypatell/pebble-isle",
       docs: "https://github.com/sunnypatell/pebble-isle/blob/main/docs/GAMEPLAY.md",
     },
-    image: "/assets/shots/pebble-isle.webp",
+    image: "/assets/shots/pebble-isle-box.webp",
+    imageAlt: "Pebble Isle box art: the front cover, the back cover, and the disc",
     featured: false,
     year: "2026",
     active: true,
