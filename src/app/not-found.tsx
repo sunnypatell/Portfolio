@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   description: "This route isn't in the build.",
   alternates: { canonical: null },
   openGraph: null,
+  twitter: null,
 };
 
 export default function NotFound() {
