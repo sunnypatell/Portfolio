@@ -65,8 +65,11 @@ const nextConfig: NextConfig = {
     qualities: [75, 90], // 90 for the about portrait; next 16 gates non-default quality behind this allowlist
   },
   async redirects() {
-    // temporary: the project is parked, not removed
-    return [{ source: "/projects/axelot", destination: "/projects", permanent: false }];
+    return [
+      { source: "/index.html", destination: "/", permanent: true },
+      // temporary: these projects are parked, not removed
+      { source: "/projects/:slug(axelot|securebank)", destination: "/projects", permanent: false },
+    ];
   },
   async headers() {
     // changed files need a new name; ?v= also works for direct urls, but next/image rejects it
