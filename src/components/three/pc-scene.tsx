@@ -35,7 +35,6 @@ function Model({ scale, onLive }: { scale: number; onLive: () => void }) {
     [scene]
   );
 
-  // gentle idle drift so the crt screen stays readable instead of spinning away.
   // own timer: the r3f clock restarts whenever the frameloop resumes, which would snap the pose
   const elapsed = useRef(0);
   const frames = useRef(0);
@@ -89,8 +88,7 @@ export default function PcScene({
       frameloop={active ? "always" : "never"}
       dpr={[1, 1.6]}
       style={{ visibility: live ? "visible" : "hidden" }}
-      // the composer owns the real render target, so the canvas needs no msaa or depth.
-      // software rendering crawls at a few fps, so those machines keep the poster
+      // the composer owns the render target (no msaa or depth here); software rendering keeps the poster
       gl={{ antialias: false, depth: false, failIfMajorPerformanceCaveat: true }}
       camera={{ position: [0, 2.59, 9.67], fov: 28 }} // starts at the lower tilt (min polar)
       onCreated={({ gl }) => {

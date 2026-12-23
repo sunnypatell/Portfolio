@@ -1,4 +1,4 @@
-// what every route needs in the browser, kept apart so client code never ships site.ts copy
+// what every route needs in the browser, kept apart so the shared bundle never carries site.ts
 
 export const siteUrl = "https://www.sunnypatel.net";
 

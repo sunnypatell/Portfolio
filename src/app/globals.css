@@ -135,10 +135,6 @@ main:focus-visible {
 }
 
 /* ── utilities ──────────────────────────────────────────────────── */
-@utility text-balance {
-  text-wrap: balance;
-}
-
 /* hairline grain so flat panels never read as dead-flat AI gradients.
    plain css (not @utility) because tailwind v4 @utility forbids pseudo names */
 .grain {

@@ -22,12 +22,12 @@ A personal site built from scratch to do three things at once: stand as a person
 
 ## Highlights
 
-- **An interactive 3D hero** that downloads only as it nears the viewport and pauses its render loop offscreen or in a background tab. The page ships a still of the first frame, so the scene is there from the first paint and hands over to the live model without a jump. Touch devices get the idle motion without drag, and weak hardware, software rendering or a WebGL failure simply keeps the still.
-- **One content source of truth.** Projects, experience, research, and profile facts all read from one typed content module, so pages cannot disagree with each other.
+- **An interactive 3D hero** that downloads only as it nears the viewport and pauses its render loop offscreen or in a background tab. The page ships a still of the first frame, so the scene is there from the first paint and hands over to the live model without a jump. Touch devices get the idle motion without drag, and weak hardware or a WebGL failure simply keeps the still.
+- **One content source of truth.** Projects, experience, research, and profile facts all read from typed content files, so pages cannot disagree with each other.
 - **A real contact form,** not a bare `mailto:`. It validates inline, screens bots with a honeypot, delivers through EmailJS straight from the browser, and points people to email when no keys are configured.
 - **A live usage counter** that reads a public stat and counts up from zero, the same number shown on the live app it tracks.
 - **SEO handled at the framework level:** per-route metadata and share cards on one social image, canonical URLs, JSON-LD for the person, papers, and projects, and a generated sitemap and robots.
-- **A strict content security policy** on fully static pages, with every outside host listed by name.
+- **A content security policy** on fully static pages, with every outside host listed by name.
 - **Accessibility as a baseline:** a skip link, a focus ring that stays visible on every surface, managed focus on the mobile menu, semantic landmarks and headings, and reduced-motion support across scroll, reveals, and parallax. The slow spin of the hero is the one deliberate exception.
 
 ## Why this stack

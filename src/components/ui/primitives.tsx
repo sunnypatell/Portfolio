@@ -18,8 +18,7 @@ export function Container({
   );
 }
 
-// mono eyebrow with optional stack-descent index + hairline tick.
-// pass as="h2" where it is the section's only title
+// mono eyebrow with optional index + hairline tick; as="h2" where it is the section's only title
 export function Eyebrow({
   as: Tag = "span",
   index,

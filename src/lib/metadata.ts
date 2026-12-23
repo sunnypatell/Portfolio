@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { ogImage } from "@/content/site";
 
-// next replaces openGraph wholesale per segment, so an override spreads this base.
-// title and description fall through from the page, and "./" resolves to the page's own url.
+// next replaces openGraph wholesale per segment, so an override has to spread this base
 export const openGraph = {
   type: "website",
   url: "./",
