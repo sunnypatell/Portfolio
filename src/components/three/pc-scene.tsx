@@ -67,7 +67,7 @@ export default function PcScene({ active, onLost }: { active: boolean; onLost: (
   // grabbing the model; mouse-drag orbit stays on pointer-fine desktops. slightly
   // bigger model on phones now that the mobile hero has the room.
   const [isTouch] = useState(() => window.matchMedia("(any-pointer: coarse)").matches);
-  const [scale] = useState(() => (window.matchMedia("(max-width: 1024px)").matches ? 1.5 : 1.3));
+  const [scale] = useState(() => (window.matchMedia("(max-width: 1023px)").matches ? 1.5 : 1.3));
 
   return (
     <Canvas

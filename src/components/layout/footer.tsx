@@ -20,7 +20,7 @@ export function Footer() {
 
           <nav
             aria-label="Footer"
-            className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-muted"
+            className="flex shrink-0 flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-muted"
           >
             {navLinks.map((l) => (
               <Link
@@ -33,7 +33,7 @@ export function Footer() {
             ))}
           </nav>
 
-          <div className="flex gap-5 font-mono text-xs">
+          <div className="flex shrink-0 gap-5 font-mono text-xs">
             <a
               href={profile.socials.github}
               target="_blank"

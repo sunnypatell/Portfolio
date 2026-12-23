@@ -73,6 +73,10 @@ body {
   :focus-visible {
     border-radius: 3px; /* layered, so controls with their own radius keep it */
   }
+  p,
+  li {
+    text-wrap: pretty; /* no single word stranded on the last line */
+  }
 }
 
 /* command-palette search field is auto-focused inside a clipped rounded dialog;
@@ -99,6 +103,13 @@ main:focus-visible {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #313a42;
+}
+
+/* firefox has no scrollbar pseudo elements */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: #232a30 var(--color-ink);
+  }
 }
 
 /* honour reduced motion across the board */
@@ -203,8 +214,8 @@ main:focus-visible {
   margin-bottom: -0.16em;
 }
 
-/* without javascript nothing would ever reveal */
-@media (scripting: none) {
+/* nothing scrolls into view without javascript or on paper */
+@media (scripting: none), print {
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
@@ -236,6 +247,7 @@ main:focus-visible {
 @media print {
   header,
   footer,
+  .skip-link,
   .cursor-dot,
   .cursor-ring,
   canvas {
@@ -243,6 +255,9 @@ main:focus-visible {
   }
   :root {
     color-scheme: light;
+    --color-bone: #000;
+    --color-bone-dim: #222;
+    --color-muted: #555;
   }
   body {
     background: #fff;

@@ -49,7 +49,7 @@ export default function WorkPage() {
                 key={p}
                 className="flex gap-3 text-[0.95rem] leading-relaxed text-bone-dim"
               >
-                <span className="mt-2 h-px w-3 shrink-0 bg-ember/60" />
+                <span className="mt-[0.8em] h-px w-3 shrink-0 bg-ember/60" />
                 {p}
               </li>
             ))}
@@ -77,7 +77,7 @@ export default function WorkPage() {
                       href={c.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-ember transition-colors hover:text-ember-bright"
+                      className="relative text-ember transition-colors after:absolute after:-inset-3 hover:text-ember-bright"
                       aria-label={`${c.name} credential`}
                     >
                       <ArrowUpRight className="h-3.5 w-3.5" />

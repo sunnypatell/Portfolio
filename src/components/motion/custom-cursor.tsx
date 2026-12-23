@@ -52,12 +52,21 @@ export function CustomCursor() {
       });
     };
 
+    // the next move reappears wherever the pointer comes back in
+    const leave = () => {
+      shown = false;
+      gsap.set(parts, { visibility: "hidden" });
+    };
+
+    const root = document.documentElement;
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerover", over);
+    root.addEventListener("pointerleave", leave);
     return () => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerover", over);
-      document.documentElement.classList.remove("cursor-active");
+      root.removeEventListener("pointerleave", leave);
+      root.classList.remove("cursor-active");
     };
   }, [enabled]);
 

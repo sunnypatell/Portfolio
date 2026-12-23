@@ -65,7 +65,8 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative h-[40vh] min-h-[300px] w-full lg:h-[80vh]">
+        {/* the camera's view narrows as the canvas gets taller, so desktop height follows the width */}
+        <div className="relative h-[40vh] min-h-[300px] w-full lg:aspect-[4/7] lg:h-auto lg:max-h-[80vh]">
           <LazyDevice poster="/assets/hero-poster-v2.webp" />
         </div>
       </Container>

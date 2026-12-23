@@ -85,7 +85,7 @@ export default function AboutPage() {
                     key={n}
                     className="flex gap-3 text-[0.97rem] leading-relaxed text-bone-dim"
                   >
-                    <span className="mt-2 h-px w-3 shrink-0 bg-ember/60" />
+                    <span className="mt-[0.8em] h-px w-3 shrink-0 bg-ember/60" />
                     {n}
                   </li>
                 ))}

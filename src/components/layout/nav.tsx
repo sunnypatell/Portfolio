@@ -136,7 +136,11 @@ export function Nav() {
           </button>
           <Link
             href={profile.resume}
-            className="hidden font-mono text-[0.8rem] text-muted transition-colors hover:text-bone md:inline-block"
+            aria-current={isActive(profile.resume) ? "page" : undefined}
+            className={cn(
+              "hidden font-mono text-[0.8rem] transition-colors hover:text-bone md:inline-block",
+              isActive(profile.resume) ? "text-bone" : "text-muted"
+            )}
           >
             Résumé
           </Link>
@@ -214,7 +218,7 @@ export function Nav() {
         <div className="overflow-hidden">
           <div
             data-overlay-scroll
-            className="flex max-h-[calc(100dvh-4rem)] flex-col overflow-y-auto overscroll-contain px-6 py-3"
+            className="flex max-h-[calc(100dvh-4rem)] flex-col overflow-y-auto overscroll-contain px-6 py-3 sm:px-10"
           >
             {navLinks.map((link, i) => (
               <Link
@@ -235,7 +239,11 @@ export function Nav() {
             ))}
             <Link
               href={profile.resume}
-              className="flex items-center gap-3 py-3 font-mono text-sm text-muted transition-colors hover:text-bone active:text-bone"
+              aria-current={isActive(profile.resume) ? "page" : undefined}
+              className={cn(
+                "flex items-center gap-3 py-3 font-mono text-sm transition-colors active:text-bone",
+                isActive(profile.resume) ? "text-bone" : "text-muted hover:text-bone"
+              )}
             >
               <span aria-hidden className="text-[0.62rem] tabular-nums text-ember/90">
                 {String(navLinks.length + 1).padStart(2, "0")}
@@ -244,7 +252,7 @@ export function Nav() {
             </Link>
             <Link
               href="/contact"
-              className="mt-3 rounded-md border border-ember/50 bg-ember/10 px-4 py-3 text-center font-mono text-sm text-bone transition-colors hover:border-ember hover:bg-ember/20"
+              className="mt-3 rounded-md border border-ember/50 bg-ember/10 px-4 py-3 text-center font-mono text-sm text-bone transition-colors hover:border-ember hover:bg-ember/20 active:border-ember-deep active:bg-ember/25"
             >
               Get in touch
             </Link>

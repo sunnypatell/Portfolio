@@ -51,7 +51,7 @@ export function ExperienceSpotlight() {
                   key={j}
                   className="flex gap-3 text-[0.95rem] leading-relaxed text-muted"
                 >
-                  <span className="mt-2 h-px w-3 shrink-0 bg-ember/60" />
+                  <span className="mt-[0.8em] h-px w-3 shrink-0 bg-ember/60" />
                   {b}
                 </li>
               ))}

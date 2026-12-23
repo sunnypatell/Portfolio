@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 // the one ember call-to-action style; import this instead of re-typing the classes
 export const ctaClass =
-  "group inline-flex items-center gap-2 rounded-md border border-ember/50 bg-ember/10 px-5 py-3 font-mono text-sm text-bone transition-colors duration-300 hover:border-ember hover:bg-ember/20";
+  "group inline-flex items-center gap-2 rounded-md border border-ember/50 bg-ember/10 px-5 py-3 font-mono text-sm text-bone transition-colors duration-300 hover:border-ember hover:bg-ember/20 active:border-ember-deep active:bg-ember/25";
 
 export function Container({
   className,
