@@ -22,6 +22,10 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 90], // 90 for the about portrait; next 16 gates non-default quality behind this allowlist
   },
+  async redirects() {
+    // parked project; its page may come back, so the old link is only redirected for now
+    return [{ source: "/projects/axelot", destination: "/projects", permanent: false }];
+  },
   async headers() {
     // assets + models are content-versioned (rename or bump ?v= on change)
     const immutable = {
