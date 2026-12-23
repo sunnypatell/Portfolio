@@ -1,8 +1,29 @@
 import type { NextConfig } from "next";
 
+// vercel injects its comment toolbar into previews only
+const toolbar = process.env.VERCEL_ENV === "preview";
+const vercelLive = toolbar ? " https://vercel.live" : "";
+
+const csp = [
+  "default-src 'self'",
+  // static html can't carry a nonce, so inline stays allowed; wasm decodes the hero model
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${vercelLive}`,
+  `style-src 'self' 'unsafe-inline'${vercelLive}`,
+  `font-src 'self'${toolbar ? " https://vercel.live https://assets.vercel.com" : ""}`,
+  `img-src 'self' data: blob: https://img.shields.io${toolbar ? " https://vercel.live https://vercel.com" : ""}`,
+  `connect-src 'self' blob: https://firestore.googleapis.com https://api.emailjs.com${toolbar ? " https://vercel.live wss://ws-us3.pusher.com" : ""}`,
+  "worker-src 'self' blob:",
+  `frame-src ${toolbar ? "https://vercel.live" : "'none'"}`,
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'self'",
+].join("; ");
+
 const securityHeaders = [
+  // next dev evaluates code at runtime, which the policy exists to forbid
+  ...(process.env.NODE_ENV === "production" ? [{ key: "Content-Security-Policy", value: csp }] : []),
   { key: "X-Content-Type-Options", value: "nosniff" },
-  // no x-frame-options: the site is intentionally embeddable
+  // no x-frame-options or frame-ancestors: the site is intentionally embeddable
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   {
     key: "Permissions-Policy",
@@ -10,14 +31,14 @@ const securityHeaders = [
   },
   {
     key: "Strict-Transport-Security",
-    value: "max-age=63072000; includeSubDomains; preload",
+    value: "max-age=63072000; includeSubDomains",
   },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   typedRoutes: true,
-  transpilePackages: ["three"], // three ships untranspiled esm that drei pulls in
   // every route is static and vercel resizes images itself, so its functions never load sharp
   outputFileTracingExcludes: { "/*": ["node_modules/sharp/**/*", "node_modules/@img/**/*"] },
   images: {
@@ -29,7 +50,7 @@ const nextConfig: NextConfig = {
     return [{ source: "/projects/axelot", destination: "/projects", permanent: false }];
   },
   async headers() {
-    // assets + models are content-versioned (rename or bump ?v= on change)
+    // changed files need a new name; ?v= also works for direct urls, but next/image rejects it
     const immutable = {
       key: "Cache-Control",
       value: "public, max-age=31536000, immutable",

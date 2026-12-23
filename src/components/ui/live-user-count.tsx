@@ -3,11 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
-// public firestore counter shared with the ats screener; firebase web key stays in env, not source.
-const KEY = process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
-const COUNTER_URL = KEY
-  ? `https://firestore.googleapis.com/v1/projects/ats-screener-app/databases/default/documents/stats/public?key=${KEY}`
-  : null;
+// public firestore document shared with the ats screener; readable without an api key
+const COUNTER_URL =
+  "https://firestore.googleapis.com/v1/projects/ats-screener-app/databases/default/documents/stats/public";
 
 // one locale on server and client, matching the english copy around it
 const format = (n: number) => n.toLocaleString("en-US");
@@ -20,23 +18,18 @@ export function LiveUserCount({ fallback }: { fallback: string }) {
 function Counter({ fallback }: { fallback: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [target, setTarget] = useState<number | null>(null);
-  const [failed, setFailed] = useState(!COUNTER_URL);
+  const [failed, setFailed] = useState(false);
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
-    if (!COUNTER_URL) return;
-    const ac = new AbortController();
-    fetch(COUNTER_URL, { signal: ac.signal })
+    fetch(COUNTER_URL, { signal: AbortSignal.timeout(6000) })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`counter ${r.status}`))))
       .then((j) => {
         const n = Number(j?.fields?.userCount?.integerValue);
         if (Number.isFinite(n) && n > 0) setTarget(n);
         else setFailed(true);
       })
-      .catch(() => {
-        if (!ac.signal.aborted) setFailed(true);
-      });
-    return () => ac.abort();
+      .catch(() => setFailed(true));
   }, []);
 
   // count up once the value is in and the element is on screen, whichever comes last
