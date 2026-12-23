@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useEffect, useRef } from "react";
 
 type RevealProps = {
   children: React.ReactNode;
@@ -9,18 +9,48 @@ type RevealProps = {
   y?: number;
 };
 
-// shared scroll-reveal. motionconfig reducedMotion="user" neutralises the
-// transform for users who ask for less motion.
+// shared scroll-reveal: fades and rises once on entry, fades only under reduced motion
 export function Reveal({ children, className, delay = 0, y = 18 }: RevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let animation: Animation | undefined;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        animation = el.animate(
+          { opacity: [0, 1], ...(!still && { transform: [`translateY(${y}px)`, "none"] }) },
+          {
+            duration: 700,
+            delay: delay * 1000,
+            easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+            fill: "backwards",
+          }
+        );
+        el.style.opacity = "1";
+        el.style.transform = "none";
+      },
+      { rootMargin: "-12% 0px" }
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      animation?.cancel();
+    };
+  }, [delay, y]);
+
   return (
-    <motion.div
+    <div
+      ref={ref}
+      data-reveal
       className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-12% 0px" }}
-      transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
+      style={{ opacity: 0, transform: `translateY(${y}px)` }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

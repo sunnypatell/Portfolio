@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
-import confetti from "canvas-confetti";
 import { ArrowRight } from "lucide-react";
 import { ctaClass } from "@/components/ui/primitives";
 import { profile } from "@/content/site";
@@ -29,8 +28,9 @@ function validate(d: Record<string, string>): Errors {
 }
 
 // celebratory burst in the site palette only, never the default rainbow
-function celebrate() {
+async function celebrate() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const { default: confetti } = await import("canvas-confetti");
   const colors = ["#d9663d", "#e8794e", "#ede8dc", "#b5431f"];
   confetti({ particleCount: 70, spread: 68, startVelocity: 38, scalar: 0.9, ticks: 170, origin: { y: 0.7 }, colors });
   window.setTimeout(
@@ -94,7 +94,7 @@ export function ContactForm() {
       setStatus("sent");
       form.reset();
       setErrors({});
-      celebrate();
+      celebrate().catch(() => {}); // decoration only, the message is already sent
     } catch {
       setStatus("error");
       setServerError("Something went wrong. Try email instead.");

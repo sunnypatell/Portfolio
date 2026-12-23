@@ -18,7 +18,7 @@ export function ResearchCard() {
             alt="Figure from the paper"
             width={1040}
             height={540}
-            sizes="(max-width: 640px) 100vw, 40vw"
+            sizes="(min-width: 1152px) 400px, (min-width: 640px) 40vw, 100vw"
             className="w-full"
           />
         </div>
