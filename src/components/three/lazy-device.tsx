@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Component, useEffect, useRef, useState, type ReactNode } from "react";
+import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useBrowserValue } from "@/lib/hooks";
 
 // chunk only loads when rendered, so low-power devices never download three
@@ -34,6 +34,9 @@ export function LazyDevice({ poster }: { poster: string }) {
   const mode = useBrowserValue<"loading" | "static" | "3d">(heroMode, "loading");
   const [show, setShow] = useState(false);
   const [active, setActive] = useState(true);
+  // phones drop webgl contexts in the background: rebuild once, then settle for the poster
+  const [losses, setLosses] = useState(0);
+  const onLost = useCallback(() => setLosses((n) => n + 1), []);
 
   useEffect(() => {
     if (mode !== "3d" || !ref.current) return;
@@ -67,10 +70,10 @@ export function LazyDevice({ poster }: { poster: string }) {
 
   return (
     <div ref={ref} className="absolute inset-0">
-      {mode === "static" && posterImg}
-      {mode === "3d" && show && (
+      {(mode === "static" || losses > 1) && posterImg}
+      {mode === "3d" && show && losses < 2 && (
         <SceneBoundary fallback={posterImg}>
-          <PcScene active={active} />
+          <PcScene key={losses} active={active} onLost={onLost} />
         </SceneBoundary>
       )}
     </div>

@@ -66,7 +66,7 @@ export function Hero() {
         </div>
 
         <div className="relative h-[40vh] min-h-[300px] w-full lg:h-[80vh]">
-          <LazyDevice poster="/assets/hero-poster.webp" />
+          <LazyDevice poster="/assets/hero-poster-v2.webp" />
         </div>
       </Container>
       <ScrollCue />
