@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 
@@ -22,33 +22,34 @@ const TOTAL = STARTS[STARTS.length - 1] + SCRIPT[SCRIPT.length - 1].t.length;
 // animation never shifts page layout. decorative -> aria-hidden.
 export function BootSequence() {
   const reduce = usePrefersReducedMotion();
-  const [typed, setTyped] = useState(reduce ? TOTAL : 0);
-  const [cycle, setCycle] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const [count, setCount] = useState(0);
+  const typed = reduce ? TOTAL : count;
 
   useEffect(() => {
-    if (reduce) {
-      setTyped(TOTAL);
-      return;
-    }
+    if (reduce || !ref.current) return;
     let n = 0;
-    setTyped(0);
-    let restart: ReturnType<typeof setTimeout>;
-    const id = setInterval(() => {
-      n += 1;
-      setTyped(n);
-      if (n >= TOTAL) {
-        clearInterval(id);
-        restart = setTimeout(() => setCycle((c) => c + 1), 2800);
-      }
-    }, 34);
-    return () => {
-      clearInterval(id);
-      clearTimeout(restart);
+    let id: number | undefined;
+    const type = () => {
+      n = n < TOTAL ? n + 1 : 0;
+      setCount(n);
+      id = window.setTimeout(type, n < TOTAL ? 34 : 2800);
     };
-  }, [reduce, cycle]);
+    // types only while on screen, and picks up where it stopped
+    const io = new IntersectionObserver((entries) => {
+      window.clearTimeout(id);
+      if (entries.at(-1)?.isIntersecting) id = window.setTimeout(type, 34);
+    });
+    io.observe(ref.current);
+    return () => {
+      io.disconnect();
+      window.clearTimeout(id);
+    };
+  }, [reduce]);
 
   return (
     <div
+      ref={ref}
       aria-hidden
       className="grain w-full max-w-sm rounded-[var(--radius)] border border-line bg-surface/60 p-4 font-mono text-[0.72rem] leading-relaxed shadow-panel backdrop-blur-sm"
     >

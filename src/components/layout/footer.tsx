@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/primitives";
+import { CurrentYear } from "@/components/ui/current-year";
 import { OtuWebring } from "@/components/ui/otu-webring";
-import { navLinks, profile } from "@/content/site";
+import { navLinks, profile } from "@/content/profile";
 
 export function Footer() {
-  const year = new Date().getFullYear();
   return (
     <footer className="border-t border-line py-12">
       <Container>
@@ -20,7 +20,7 @@ export function Footer() {
 
           <nav
             aria-label="Footer"
-            className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-muted"
+            className="flex shrink-0 flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-muted"
           >
             {navLinks.map((l) => (
               <Link
@@ -33,7 +33,7 @@ export function Footer() {
             ))}
           </nav>
 
-          <div className="flex gap-5 font-mono text-xs">
+          <div className="flex shrink-0 gap-5 font-mono text-xs">
             <a
               href={profile.socials.github}
               target="_blank"
@@ -63,7 +63,9 @@ export function Footer() {
           {/* on mobile the webring shares the copyright line (no extra row);
               sm:contents flattens this so it becomes the centered middle item on desktop */}
           <div className="flex items-center justify-between gap-4 sm:contents">
-            <span>© {year} Sunny Patel</span>
+            <span>
+              © <CurrentYear built={new Date().getFullYear()} /> Sunny Patel
+            </span>
             <OtuWebring />
           </div>
           <span>Designed and built from scratch.</span>

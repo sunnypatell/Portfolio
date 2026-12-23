@@ -8,8 +8,8 @@ project chasing features, but a few things are genuinely welcome:
   helps.
 - **Accessibility issues.** Contrast, keyboard traps, screen-reader problems, or
   reduced-motion regressions: I want to know.
-- **Security issues.** See [SECURITY.md](SECURITY.md) and email me instead of
-  filing a public issue.
+- **Security issues.** See [SECURITY.md](SECURITY.md) and report them privately
+  instead of filing a public issue.
 
 What I am not looking for: redesigns, new features, or dependency-bump PRs.
 

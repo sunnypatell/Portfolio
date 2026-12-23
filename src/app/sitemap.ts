@@ -1,30 +1,10 @@
 import type { MetadataRoute } from "next";
 import { projects, siteUrl } from "@/content/site";
 
+const routes = ["", "/projects", "/work", "/research", "/about", "/resume", "/contact"];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes: {
-    path: string;
-    priority: number;
-    freq: MetadataRoute.Sitemap[number]["changeFrequency"];
-  }[] = [
-    { path: "", priority: 1, freq: "monthly" },
-    { path: "/projects", priority: 0.9, freq: "monthly" },
-    { path: "/work", priority: 0.8, freq: "monthly" },
-    { path: "/research", priority: 0.8, freq: "yearly" },
-    { path: "/about", priority: 0.7, freq: "yearly" },
-    { path: "/resume", priority: 0.7, freq: "yearly" },
-    { path: "/contact", priority: 0.6, freq: "yearly" },
-  ];
-
-  const projectRoutes = projects.map((p) => ({
-    path: `/projects/${p.slug}`,
-    priority: 0.7,
-    freq: "yearly" as const,
-  }));
-
-  return [...staticRoutes, ...projectRoutes].map((r) => ({
-    url: `${siteUrl}${r.path}`,
-    changeFrequency: r.freq,
-    priority: r.priority,
+  return [...routes, ...projects.map((p) => `/projects/${p.slug}`)].map((path) => ({
+    url: `${siteUrl}${path}`,
   }));
 }

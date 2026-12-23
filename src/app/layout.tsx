@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Hanken_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-// import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Providers } from "@/components/providers";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
-import { ogImage, profile, siteUrl } from "@/content/site";
+import { CommandPalette } from "@/components/ui/command-palette";
+import { JsonLd, personId } from "@/components/ui/json-ld";
+import { ogImage, profile, projects, research, siteUrl } from "@/content/site";
+import { openGraph } from "@/lib/metadata";
 import "./globals.css";
 
 // geist for display + mono, hanken for body warmth
@@ -51,24 +53,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Sunny Patel", url: siteUrl }],
   creator: "Sunny Patel",
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: siteUrl,
-    locale: "en_US",
-    title: "Sunny Patel · Software Developer",
-    description:
-      "A developer across the whole stack, from real-time web to the infrastructure underneath.",
-    siteName: "Sunny Patel",
-    images: [ogImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Sunny Patel · Software Developer",
-    description:
-      "A developer across the whole stack, from real-time web to the infrastructure underneath.",
-    images: [ogImage.url],
-  },
+  alternates: { canonical: "./" },
+  openGraph,
+  twitter: { card: "summary_large_image", images: [ogImage.url] },
 };
 
 export const viewport: Viewport = {
@@ -78,11 +65,10 @@ export const viewport: Viewport = {
 
 // structured data so an already-indexed personal brand can surface a rich result
 const structuredData = {
-  "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Person",
-      "@id": `${siteUrl}/#person`,
+      "@id": personId,
       name: "Sunny Patel",
       alternateName: ["Sunny Jayendra Patel", "Sunny J Patel"],
       url: siteUrl,
@@ -99,17 +85,24 @@ const structuredData = {
         addressCountry: "CA",
       },
       image: `${siteUrl}/assets/portrait.jpg`,
-      sameAs: [profile.socials.github, profile.socials.linkedin],
+      sameAs: [profile.socials.github, profile.socials.linkedin, research.orcid],
     },
     {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       url: siteUrl,
       name: "Sunny Patel",
-      author: { "@id": `${siteUrl}/#person` },
+      author: { "@id": personId },
     },
   ],
 };
+
+// just the searchable text, so the browser never downloads every case study
+const searchable = projects.map((p) => ({
+  slug: p.slug,
+  name: p.name,
+  keywords: `${p.oneLiner} ${p.stack.join(" ")}`,
+}));
 
 export default function RootLayout({
   children,
@@ -124,20 +117,14 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-          }}
-        />
+        <JsonLd data={structuredData} />
         <Providers>
           <Nav />
           {children}
           <Footer />
         </Providers>
+        <CommandPalette projects={searchable} paper={research.title} />
         <Analytics />
-        {/* paused while over the hobby quota; uncomment to resume collection */}
-        {/* <SpeedInsights /> */}
       </body>
     </html>
   );

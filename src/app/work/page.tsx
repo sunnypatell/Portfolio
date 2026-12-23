@@ -4,12 +4,11 @@ import { Container, Eyebrow } from "@/components/ui/primitives";
 import { RevealText } from "@/components/motion/reveal-text";
 import { Reveal } from "@/components/ui/reveal";
 import { ExperienceSpotlight } from "@/components/work/experience-spotlight";
-import { education, certifications } from "@/content/site";
+import { certifications, education, experiences } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Work",
   description: "Sunny Patel's experience across product engineering, IT, and infrastructure.",
-  alternates: { canonical: "/work" },
 };
 
 export default function WorkPage() {
@@ -31,7 +30,7 @@ export default function WorkPage() {
 
       <Container className="mt-14">
         <h2 className="sr-only">Experience</h2>
-        <ExperienceSpotlight />
+        <ExperienceSpotlight experiences={experiences} />
       </Container>
 
       <Container className="mt-20 grid gap-12 border-t border-line pt-14 pb-28 lg:grid-cols-2">
@@ -50,7 +49,7 @@ export default function WorkPage() {
                 key={p}
                 className="flex gap-3 text-[0.95rem] leading-relaxed text-bone-dim"
               >
-                <span className="mt-2 h-px w-3 shrink-0 bg-ember/60" />
+                <span className="mt-[0.8em] h-px w-3 shrink-0 bg-ember/60" />
                 {p}
               </li>
             ))}
@@ -58,7 +57,7 @@ export default function WorkPage() {
         </Reveal>
 
         <Reveal delay={0.06}>
-          <Eyebrow>certifications</Eyebrow>
+          <Eyebrow as="h2">certifications</Eyebrow>
           <ul className="mt-5 border-t border-line">
             {certifications.map((c) => (
               <li
@@ -78,7 +77,7 @@ export default function WorkPage() {
                       href={c.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-ember transition-colors hover:text-ember-bright"
+                      className="relative text-ember transition-colors after:absolute after:-inset-3 hover:text-ember-bright"
                       aria-label={`${c.name} credential`}
                     >
                       <ArrowUpRight className="h-3.5 w-3.5" />

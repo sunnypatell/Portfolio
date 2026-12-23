@@ -1,159 +1,135 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useScrollBlock } from "@/lib/hooks";
-import { profile, projects, research } from "@/content/site";
+import { profile } from "@/content/profile";
 
-type Cmd = {
-  id: string;
-  group: string;
-  label: string;
-  keywords?: string;
-  run: () => void;
-};
+type Cmd = { id: string; group: string; label: string; keywords?: string } & (
+  | { to: Route }
+  | { href: string }
+  | { copy: string }
+);
 
-// branded command menu; opens on cmd/ctrl+k or a "cmdk:open" window event from the nav
-export function CommandPalette() {
-  const router = useRouter();
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const [active, setActive] = useState(0);
-  const overlayRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const restoreRef = useRef<HTMLElement | null>(null);
+type Content = { projects: { slug: string; name: string; keywords: string }[]; paper: string };
 
-  const close = useCallback(() => {
-    setOpen(false);
-    setQuery("");
-    setActive(0);
-    restoreRef.current?.focus?.();
-  }, []);
+const PAGES: Cmd[] = [
+  { id: "home", group: "Go to", label: "Home", to: "/" },
+  { id: "work", group: "Go to", label: "Work", keywords: "experience timeline", to: "/work" },
+  { id: "projects", group: "Go to", label: "Projects", keywords: "builds shipped", to: "/projects" },
+  { id: "about", group: "Go to", label: "About", keywords: "bio story background", to: "/about" },
+  { id: "research", group: "Go to", label: "Research", keywords: "paper publication writing", to: "/research" },
+  { id: "resume", group: "Go to", label: "Résumé", keywords: "resume cv", to: "/resume" },
+  { id: "contact", group: "Go to", label: "Contact", keywords: "email hire reach out", to: "/contact" },
+];
 
-  const go = useCallback(
-    <T extends string>(href: Route<T>) => {
-      close();
-      router.push(href);
-    },
-    [close, router]
-  );
+const LINKS: Cmd[] = [
+  { id: "github", group: "Links", label: "GitHub", keywords: "code source repos", href: profile.socials.github },
+  { id: "linkedin", group: "Links", label: "LinkedIn", href: profile.socials.linkedin },
+  { id: "copy-email", group: "Actions", label: "Copy email address", keywords: "contact mail", copy: profile.email },
+  { id: "download-resume", group: "Actions", label: "Download résumé (PDF)", keywords: "cv", href: profile.resumeFile },
+];
 
-  const ext = useCallback(
-    (href: string) => {
-      window.open(href, "_blank", "noopener,noreferrer");
-      close();
-    },
-    [close]
-  );
-
-  // built from site content so the index stays in sync as projects/research evolve
-  const commands = useMemo<Cmd[]>(() => {
-    const nav: Cmd[] = [
-      { id: "home", group: "Go to", label: "Home", run: () => go("/") },
-      { id: "work", group: "Go to", label: "Work", keywords: "experience timeline", run: () => go("/work") },
-      { id: "projects", group: "Go to", label: "Projects", keywords: "builds shipped", run: () => go("/projects") },
-      { id: "about", group: "Go to", label: "About", keywords: "bio story background", run: () => go("/about") },
-      { id: "research", group: "Go to", label: "Research", keywords: "paper publication writing", run: () => go("/research") },
-      { id: "resume", group: "Go to", label: "Résumé", keywords: "resume cv", run: () => go("/resume") },
-      { id: "contact", group: "Go to", label: "Contact", keywords: "email hire reach out", run: () => go("/contact") },
-    ];
-    const projectCmds: Cmd[] = projects.map((p) => ({
+function search({ projects, paper }: Content, query: string) {
+  const all: Cmd[] = [
+    ...PAGES,
+    ...projects.map((p) => ({
       id: `project-${p.slug}`,
       group: "Projects",
       label: p.name,
-      keywords: `${p.oneLiner} ${p.stack.join(" ")}`,
-      run: () => go(`/projects/${p.slug}`),
-    }));
-    const researchCmds: Cmd[] = [
-      { id: "paper", group: "Research", label: research.title, keywords: "paper publication doi citation", run: () => go("/research") },
-    ];
-    const links: Cmd[] = [
-      { id: "github", group: "Links", label: "GitHub", keywords: "code source repos", run: () => ext(profile.socials.github) },
-      { id: "linkedin", group: "Links", label: "LinkedIn", run: () => ext(profile.socials.linkedin) },
-    ];
-    const actions: Cmd[] = [
-      {
-        id: "copy-email",
-        group: "Actions",
-        label: "Copy email address",
-        keywords: "contact mail",
-        run: async () => {
-          try {
-            await navigator.clipboard.writeText(profile.email);
-          } catch {}
-          close();
-        },
-      },
-      { id: "download-resume", group: "Actions", label: "Download résumé (PDF)", keywords: "cv", run: () => ext(profile.resumeFile) },
-    ];
-    return [...nav, ...projectCmds, ...researchCmds, ...links, ...actions];
-  }, [go, ext, close]);
+      keywords: p.keywords,
+      to: `/projects/${p.slug}` as Route,
+    })),
+    { id: "paper", group: "Research", label: paper, keywords: "paper publication doi citation", to: "/research" },
+    ...LINKS,
+  ];
+  const q = query.trim().toLowerCase();
+  return q ? all.filter((c) => `${c.label} ${c.keywords ?? ""}`.toLowerCase().includes(q)) : all;
+}
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return commands;
-    return commands.filter((c) =>
-      (c.label + " " + (c.keywords ?? "")).toLowerCase().includes(q)
-    );
-  }, [commands, query]);
+// branded command menu; opens on cmd/ctrl+k or a "cmdk:open" window event from the nav
+export function CommandPalette(content: Content) {
+  const [open, setOpen] = useState(false);
+  const openerRef = useRef<HTMLElement | null>(null);
 
-  // open shortcut + nav trigger
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        restoreRef.current = document.activeElement as HTMLElement;
-        setOpen((o) => !o);
-      }
-    };
-    const onOpen = () => {
-      restoreRef.current = document.activeElement as HTMLElement;
-      setOpen(true);
-    };
-    window.addEventListener("keydown", onKey);
-    window.addEventListener("cmdk:open", onOpen);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener("cmdk:open", onOpen);
-    };
+  const close = useCallback(() => {
+    setOpen(false);
+    openerRef.current?.focus();
   }, []);
 
-  // lock scroll + focus the input while open
-  useScrollBlock(overlayRef, open);
   useEffect(() => {
-    if (!open) return;
-    const id = window.setTimeout(() => inputRef.current?.focus(), 20);
-    return () => window.clearTimeout(id);
-  }, [open]);
+    const show = () => {
+      openerRef.current = document.activeElement as HTMLElement | null;
+      setOpen(true);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== "k") return;
+      e.preventDefault();
+      if (open) close();
+      else show();
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("cmdk:open", show);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("cmdk:open", show);
+    };
+  }, [open, close]);
+
+  // mounted per opening, so every open starts with a fresh query
+  return open ? <Dialog content={content} onClose={close} /> : null;
+}
+
+function Dialog({ content, onClose }: { content: Content; onClose: () => void }) {
+  const router = useRouter();
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState(0);
+  const [copied, setCopied] = useState<boolean | null>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const filtered = search(content, query);
+  const groups = [...new Set(filtered.map((c) => c.group))];
+  const activeId = filtered[active]?.id;
+
+  useScrollBlock(overlayRef, true);
+  useEffect(() => inputRef.current?.focus({ preventScroll: true }), []);
 
   // keep the active option in view
   useEffect(() => {
-    if (!open) return;
-    const el = document.getElementById(`cmdk-${filtered[active]?.id}`);
-    el?.scrollIntoView({ block: "nearest" });
-  }, [active, filtered, open]);
+    document.getElementById(`cmdk-${activeId}`)?.scrollIntoView({ block: "nearest" });
+  }, [activeId]);
 
-  if (!open) return null;
+  // long enough to read the confirmation
+  useEffect(() => {
+    if (!copied) return;
+    const id = window.setTimeout(onClose, 900);
+    return () => window.clearTimeout(id);
+  }, [copied, onClose]);
+
+  const run = async (cmd: Cmd | undefined) => {
+    if (!cmd) return;
+    if ("copy" in cmd) {
+      const write = async () => navigator.clipboard.writeText(cmd.copy);
+      return write().then(
+        () => setCopied(true),
+        () => setCopied(false)
+      );
+    }
+    if ("href" in cmd) window.open(cmd.href, "_blank", "noopener,noreferrer");
+    onClose();
+    if ("to" in cmd) router.push(cmd.to);
+  };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Escape") {
-      e.preventDefault();
-      close();
-    } else if (e.key === "Tab") {
-      e.preventDefault(); // the input is the dialog's only tab stop; options move via the arrows
-    } else if (e.key === "ArrowDown") {
-      e.preventDefault();
-      setActive((a) => Math.min(a + 1, filtered.length - 1));
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setActive((a) => Math.max(a - 1, 0));
-    } else if (e.key === "Enter") {
-      e.preventDefault();
-      filtered[active]?.run();
-    }
+    if (e.key === "Escape") onClose();
+    else if (e.key === "ArrowDown") setActive((a) => Math.max(0, Math.min(a + 1, filtered.length - 1)));
+    else if (e.key === "ArrowUp") setActive((a) => Math.max(a - 1, 0));
+    else if (e.key === "Enter") void run(filtered[active]);
+    else if (e.key !== "Tab") return; // the input is the dialog's only tab stop; options move via the arrows
+    e.preventDefault();
   };
 
   return (
@@ -167,13 +143,17 @@ export function CommandPalette() {
         type="button"
         aria-label="Close command menu"
         tabIndex={-1}
-        onClick={close}
+        onClick={onClose}
         className="absolute inset-0 -z-10 bg-ink/70 backdrop-blur-sm"
       />
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Command menu"
+        // focus stays in the input whatever is clicked, so escape and the arrows always work
+        onMouseDown={(e) => {
+          if (e.target !== inputRef.current) e.preventDefault();
+        }}
         className="w-full max-w-lg overflow-hidden rounded-xl border border-line bg-surface shadow-float"
       >
         <div className="flex items-center gap-2.5 border-b border-line px-4">
@@ -187,60 +167,67 @@ export function CommandPalette() {
             }}
             onKeyDown={onKeyDown}
             role="combobox"
-            aria-expanded="true"
+            aria-label="Search commands"
+            aria-expanded={filtered.length > 0}
             aria-controls="cmdk-list"
             aria-autocomplete="list"
-            aria-activedescendant={filtered[active] ? `cmdk-${filtered[active].id}` : undefined}
+            aria-activedescendant={activeId ? `cmdk-${activeId}` : undefined}
             placeholder="Jump to a page, link, or action..."
             className="cmdk-input w-full bg-transparent py-3.5 font-mono text-sm text-bone outline-none placeholder:text-muted"
           />
         </div>
 
+        <div role="status">
+          {filtered.length === 0 && (
+            <div className="px-5 py-8 text-center font-mono text-xs text-muted">No matches.</div>
+          )}
+          {copied && <span className="sr-only">Copied to clipboard</span>}
+        </div>
         <div
           id="cmdk-list"
           role="listbox"
           aria-label="Commands"
+          hidden={filtered.length === 0}
           data-overlay-scroll
           className="max-h-[50vh] overflow-y-auto overscroll-contain p-2"
         >
-          {filtered.length === 0 && (
-            <div className="px-3 py-6 text-center font-mono text-xs text-muted">
-              No matches.
-            </div>
-          )}
-          {filtered.map((c, i) => {
-            const showHeader = i === 0 || filtered[i - 1].group !== c.group;
-            const isActive = i === active;
-            return (
-              <div key={c.id}>
-                {showHeader && (
-                  <div className="px-3 pb-1 pt-3 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted">
-                    {c.group}
-                  </div>
-                )}
-                <button
-                  type="button"
-                  id={`cmdk-${c.id}`}
-                  role="option"
-                  tabIndex={-1}
-                  aria-selected={isActive}
-                  onMouseMove={() => setActive(i)}
-                  onClick={() => c.run()}
-                  className={cn(
-                    "flex w-full items-center justify-between rounded-md px-3 py-2 text-left font-mono text-sm transition-colors",
-                    isActive ? "bg-ember/15 text-bone" : "text-bone-dim"
-                  )}
-                >
-                  <span>{c.label}</span>
-                  {isActive && (
-                    <span aria-hidden className="text-[0.7rem] text-ember">
-                      &#9166;
-                    </span>
-                  )}
-                </button>
+          {groups.map((group) => (
+            <div key={group} role="group" aria-label={group}>
+              <div
+                aria-hidden
+                className="px-3 pb-1 pt-3 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted"
+              >
+                {group}
               </div>
-            );
-          })}
+              {filtered.map(
+                (c, i) =>
+                  c.group === group && (
+                    <button
+                      key={c.id}
+                      type="button"
+                      id={`cmdk-${c.id}`}
+                      role="option"
+                      tabIndex={-1}
+                      aria-selected={i === active}
+                      onMouseMove={() => setActive(i)}
+                      onClick={() => void run(c)}
+                      className={cn(
+                        "flex w-full items-center justify-between rounded-md px-3 py-2 text-left font-mono text-sm transition-colors",
+                        i === active ? "bg-ember/15 text-bone" : "text-bone-dim"
+                      )}
+                    >
+                      {/* a blocked clipboard leaves the address on screen instead */}
+                      <span>{"copy" in c && copied !== null ? (copied ? "Copied" : c.copy) : c.label}</span>
+                      {i === active && (
+                        <span aria-hidden className="text-[0.7rem] text-ember">
+                          &#9166;
+                        </span>
+                      )}
+                    </button>
+                  )
+              )}
+            </div>
+          ))}
         </div>
 
         <div className="flex items-center gap-4 border-t border-line px-4 py-2 font-mono text-[0.62rem] text-muted [&_kbd]:rounded [&_kbd]:border [&_kbd]:border-line [&_kbd]:px-1 [&_kbd]:py-0.5">

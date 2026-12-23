@@ -8,7 +8,8 @@ browser, so security reports are welcome.
 
 Please do not open a public issue for security problems.
 
-Email **sunnypatel124555@gmail.com** with:
+Use GitHub's [private vulnerability form](https://github.com/sunnypatell/Portfolio/security/advisories/new),
+or email **sunnypatel124555@gmail.com**, with:
 
 - a description of the issue and where it lives (URL, route, or file),
 - steps to reproduce or a proof of concept,

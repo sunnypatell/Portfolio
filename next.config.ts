@@ -1,37 +1,80 @@
 import type { NextConfig } from "next";
 
+const csp: Record<string, string> = {
+  "default-src": "'self'",
+  // static html can't carry a nonce, so inline stays allowed; wasm decodes the hero model
+  "script-src": "'self' 'unsafe-inline' 'wasm-unsafe-eval'",
+  "style-src": "'self' 'unsafe-inline'",
+  "font-src": "'self'",
+  "img-src": "'self' data: blob: https://img.shields.io",
+  "connect-src": "'self' blob: https://firestore.googleapis.com https://api.emailjs.com",
+  "worker-src": "'self' blob:",
+  "frame-src": "'self'",
+  "object-src": "'none'",
+  "base-uri": "'none'",
+  "form-action": "'self'",
+};
+
+// vercel's comment toolbar, on previews only
+const previewExtras: Record<string, string> = {
+  "script-src": "https://vercel.live",
+  "style-src": "https://vercel.live",
+  "font-src": "https://vercel.live https://assets.vercel.com",
+  "img-src": "https://vercel.live https://vercel.com",
+  "connect-src": "https://vercel.live wss://ws-us3.pusher.com",
+  "frame-src": "https://vercel.live",
+};
+
+// react rebuilds error stacks with eval in dev, and analytics loads its debug script
+const devExtras: Record<string, string> = {
+  "script-src": "'unsafe-eval' https://va.vercel-scripts.com",
+};
+
+const extras =
+  process.env.VERCEL_ENV === "preview"
+    ? previewExtras
+    : process.env.NODE_ENV === "development"
+      ? devExtras
+      : {};
+
 const securityHeaders = [
+  {
+    key: "Content-Security-Policy",
+    value: Object.entries(csp)
+      .map(([directive, sources]) => [directive, sources, extras[directive]].filter(Boolean).join(" "))
+      .join("; "),
+  },
   { key: "X-Content-Type-Options", value: "nosniff" },
-  // no x-frame-options: the site is intentionally embeddable
+  // no x-frame-options or frame-ancestors: the site is intentionally embeddable
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+    value: "camera=(), microphone=(), geolocation=()",
   },
   {
     key: "Strict-Transport-Security",
-    value: "max-age=63072000; includeSubDomains; preload",
+    value: "max-age=63072000; includeSubDomains",
   },
 ];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   typedRoutes: true,
-  transpilePackages: ["three"], // three ships untranspiled esm that drei pulls in
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 90], // 90 for the about portrait; next 16 gates non-default quality behind this allowlist
   },
   async redirects() {
-    // parked project; its page may come back, so the old link is only redirected for now
+    // temporary: the project is parked, not removed
     return [{ source: "/projects/axelot", destination: "/projects", permanent: false }];
   },
   async headers() {
-    // assets + models are content-versioned (rename or bump ?v= on change)
+    // changed files need a new name; ?v= also works for direct urls, but next/image rejects it
     const immutable = {
       key: "Cache-Control",
       value: "public, max-age=31536000, immutable",
     };
+    const daily = { key: "Cache-Control", value: "public, max-age=86400" };
     return [
       { source: "/:path*", headers: securityHeaders },
       { source: "/assets/:path*", headers: [immutable] },
@@ -46,10 +89,10 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-      {
-        source: "/og-image.png",
-        headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
-      },
+      { source: "/og-image.png", headers: [daily] },
+      // the browser asks for these two again on every client navigation
+      { source: "/icon.svg", headers: [daily] },
+      { source: "/manifest.webmanifest", headers: [daily] },
     ];
   },
 };

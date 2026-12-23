@@ -1,44 +1,32 @@
 "use client";
 
-import { ReactLenis, type LenisRef } from "lenis/react";
-import { useEffect, useRef, useState } from "react";
+import { ReactLenis, useLenis } from "lenis/react";
+import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { usePrefersReducedMotion } from "@/lib/hooks";
 
-// one raf loop: gsap's ticker drives lenis so scroll-scrubbed 3d and dom stay in sync; reduced-motion skips lenis
-export function SmoothScroll({ children }: { children: React.ReactNode }) {
-  const lenisRef = useRef<LenisRef>(null);
-  const [reduced, setReduced] = useState(false);
+gsap.registerPlugin(ScrollTrigger);
 
+// one raf loop: gsap's ticker drives lenis so scroll-scrubbed motion and the page stay in sync
+function LenisTicker() {
+  const lenis = useLenis(ScrollTrigger.update);
   useEffect(() => {
-    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, []);
-
-  useEffect(() => {
-    if (reduced) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const update = (time: number) => lenisRef.current?.lenis?.raf(time * 1000);
+    if (!lenis) return;
+    const update = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(update);
     gsap.ticker.lagSmoothing(0);
+    return () => gsap.ticker.remove(update);
+  }, [lenis]);
+  return null;
+}
 
-    const lenis = lenisRef.current?.lenis;
-    lenis?.on("scroll", ScrollTrigger.update);
-
-    return () => {
-      gsap.ticker.remove(update);
-      lenis?.off("scroll", ScrollTrigger.update);
-    };
-  }, [reduced]);
-
-  if (reduced) return <>{children}</>;
-
+// a sibling of the page, not a wrapper, so turning lenis off never remounts the tree
+export function SmoothScroll() {
+  if (usePrefersReducedMotion()) return null;
   return (
-    <ReactLenis
-      root
-      ref={lenisRef}
-      options={{ autoRaf: false, lerp: 0.1, anchors: true }}
-    >
-      {children}
+    <ReactLenis root options={{ autoRaf: false, lerp: 0.1, anchors: true }}>
+      <LenisTicker />
     </ReactLenis>
   );
 }

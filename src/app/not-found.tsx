@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container, ctaClass } from "@/components/ui/primitives";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  description: "This route isn't in the build.",
+  alternates: { canonical: null },
+  openGraph: null,
+  twitter: null,
+};
 
 export default function NotFound() {
   return (
@@ -28,7 +37,7 @@ export default function NotFound() {
             className={`${ctaClass} mt-8`}
           >
             Back home
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
           </Link>
         </div>
 

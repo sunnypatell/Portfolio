@@ -22,12 +22,13 @@ A personal site built from scratch to do three things at once: stand as a person
 
 ## Highlights
 
-- **An interactive 3D hero** that downloads only as it nears the viewport and pauses its render loop offscreen or in a background tab. Touch devices get the idle motion without drag, and genuinely weak hardware or a WebGL failure falls back to a static poster.
-- **One content source of truth.** Every page, project, and piece of metadata reads from a single typed content module, so the site cannot drift out of sync with itself.
+- **An interactive 3D hero** that downloads only as it nears the viewport and pauses its render loop offscreen or in a background tab. The page ships a still of the first frame, so the scene is there from the first paint and hands over to the live model without a jump. Touch devices get the idle motion without drag, and weak hardware or a WebGL failure simply keeps the still.
+- **One content source of truth.** Projects, experience, research, and profile facts all read from typed content files, so pages cannot disagree with each other.
 - **A real contact form,** not a bare `mailto:`. It validates inline, screens bots with a honeypot, delivers through EmailJS straight from the browser, and points people to email when no keys are configured.
 - **A live usage counter** that reads a public stat and counts up from zero, the same number shown on the live app it tracks.
-- **SEO handled at the framework level:** per-route metadata, Open Graph and Twitter cards on one shared social image, JSON-LD, and a generated sitemap and robots.
-- **Accessibility as a baseline:** a skip link, a focus ring that stays visible on every surface, managed focus on the mobile menu, semantic landmarks, and full reduced-motion support down to disabling smooth scroll.
+- **SEO handled at the framework level:** per-route metadata and share cards on one social image, canonical URLs, JSON-LD for the person, papers, and projects, and a generated sitemap and robots.
+- **A content security policy** on fully static pages, with every outside host listed by name.
+- **Accessibility as a baseline:** a skip link, a focus ring that stays visible on every surface, managed focus on the mobile menu, semantic landmarks and headings, and reduced-motion support across scroll, reveals, and parallax. The slow spin of the hero is the one deliberate exception.
 
 ## Why this stack
 
@@ -84,7 +85,7 @@ If you reference this project, see [CITATION.cff](CITATION.cff) or use GitHub's 
     <td>
       <a href="https://www.sunnypatel.net">Website</a> &middot;
       <a href="https://github.com/sunnypatell">GitHub</a> &middot;
-      <a href="https://www.linkedin.com/in/sunny-patel-30b460204/">LinkedIn</a> &middot;
+      <a href="https://www.linkedin.com/in/sunny-patel-30b460204">LinkedIn</a> &middot;
       <a href="mailto:sunnypatel124555@gmail.com">Email</a>
     </td>
   </tr>

@@ -1,15 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import emailjs from "@emailjs/browser";
-import confetti from "canvas-confetti";
+import { send } from "@emailjs/browser";
 import { ArrowRight } from "lucide-react";
 import { ctaClass } from "@/components/ui/primitives";
-import { profile } from "@/content/site";
+import { profile } from "@/content/profile";
 
 const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
 const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
 const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+// a stalled request never settles on its own
+const expire = (ms: number) =>
+  new Promise<never>((_, reject) => window.setTimeout(() => reject(new Error("timed out")), ms));
 
 type Status = "idle" | "sending" | "sent" | "error";
 type Errors = { name?: string; email?: string; message?: string };
@@ -29,8 +32,9 @@ function validate(d: Record<string, string>): Errors {
 }
 
 // celebratory burst in the site palette only, never the default rainbow
-function celebrate() {
+async function celebrate() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const { default: confetti } = await import("canvas-confetti");
   const colors = ["#d9663d", "#e8794e", "#ede8dc", "#b5431f"];
   confetti({ particleCount: 70, spread: 68, startVelocity: 38, scalar: 0.9, ticks: 170, origin: { y: 0.7 }, colors });
   window.setTimeout(
@@ -43,9 +47,17 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [serverError, setServerError] = useState("");
   const [errors, setErrors] = useState<Errors>({});
+  const busy = status === "sending" || status === "sent";
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onInput(e: React.InputEvent<HTMLFormElement>) {
+    const { name } = e.target as HTMLInputElement;
+    if (name in errors) setErrors((prev) => ({ ...prev, [name]: undefined }));
+    if (status === "sent") setStatus("idle"); // a second message can follow the first
+  }
+
+  async function onSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (busy) return;
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
 
@@ -75,7 +87,7 @@ export function ContactForm() {
     setServerError("");
     try {
       // superset of common template var names so it maps to any emailjs template
-      await emailjs.send(
+      const sent = send(
         SERVICE_ID,
         TEMPLATE_ID,
         {
@@ -91,10 +103,11 @@ export function ContactForm() {
         },
         { publicKey: PUBLIC_KEY }
       );
+      await Promise.race([sent, expire(20_000)]);
       setStatus("sent");
       form.reset();
       setErrors({});
-      celebrate();
+      celebrate().catch(() => {}); // decoration only, the message is already sent
     } catch {
       setStatus("error");
       setServerError("Something went wrong. Try email instead.");
@@ -102,7 +115,12 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5" noValidate>
+    <form
+      onSubmit={onSubmit}
+      onInput={onInput}
+      className="min-w-0 space-y-5"
+      noValidate
+    >
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
           <label htmlFor="name" className={label}>
@@ -180,20 +198,21 @@ export function ContactForm() {
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          disabled={status === "sending" || status === "sent"}
-          className={`${ctaClass} disabled:opacity-60`}
+          aria-disabled={busy} // the native attribute would drop keyboard focus
+          className={`${ctaClass} aria-disabled:pointer-events-none aria-disabled:opacity-60`}
         >
           {status === "sending"
             ? "Sending"
             : status === "sent"
               ? "Sent, talk soon"
               : "Send message"}
-          {status === "idle" && (
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          {!busy && (
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
           )}
         </button>
 
         <p id="form-status" role="status" aria-live="polite" className="font-mono text-xs">
+          {status === "sending" && <span className="sr-only">Sending</span>}
           {status === "error" && serverError && (
             <span className="text-ember">{serverError}</span>
           )}
