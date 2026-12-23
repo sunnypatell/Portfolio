@@ -8,7 +8,6 @@ export const metadata: Metadata = {
   title: "Résumé",
   description:
     "Sunny Patel's resume: a software developer across full-stack, systems, and cloud, with shipped projects people actually use. View it here or download the PDF.",
-  alternates: { canonical: "/resume" },
 };
 
 // rendered page images, so it reads perfectly on every device (mobile inline-pdf

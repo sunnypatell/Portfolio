@@ -12,13 +12,12 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Get in touch with Sunny Patel, a full-stack software developer in the Greater Toronto Area. Email, LinkedIn, or the contact form all reach me directly.",
-  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   return (
     <div className="flex min-h-dvh items-center pt-32 pb-24">
-      <Container className="w-full">
+      <Container>
         <Eyebrow>contact</Eyebrow>
         <RevealText
           as="h1"
@@ -52,11 +51,11 @@ export default function ContactPage() {
                   href={profile.socials.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="GitHub profile, opens in a new tab"
                   className="group inline-flex items-center gap-3 text-bone transition-colors hover:text-ember"
                 >
                   <GithubIcon className="h-4 w-4 text-muted transition-colors group-hover:text-ember" />
                   github.com/sunnypatell
+                  <span className="sr-only">(opens in a new tab)</span>
                 </a>
               </li>
               <li>
@@ -64,11 +63,11 @@ export default function ContactPage() {
                   href={profile.socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="LinkedIn profile, opens in a new tab"
                   className="group inline-flex items-center gap-3 text-bone transition-colors hover:text-ember"
                 >
                   <LinkedinIcon className="h-4 w-4 text-muted transition-colors group-hover:text-ember" />
                   Sunny Patel
+                  <span className="sr-only">on LinkedIn (opens in a new tab)</span>
                 </a>
               </li>
               <li className="inline-flex items-center gap-3 text-muted">

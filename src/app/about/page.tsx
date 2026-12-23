@@ -4,17 +4,24 @@ import { Container, Eyebrow } from "@/components/ui/primitives";
 import { RevealText } from "@/components/motion/reveal-text";
 import { Reveal } from "@/components/ui/reveal";
 import { RichText } from "@/components/ui/rich-text";
-import { about, skills } from "@/content/site";
+import { JsonLd, personId } from "@/components/ui/json-ld";
+import { about, siteUrl, skills } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About",
   description: "About Sunny Patel: a software developer who likes the whole problem.",
-  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
   return (
     <div className="pt-32 pb-28">
+      <JsonLd
+        data={{
+          "@type": "ProfilePage",
+          url: `${siteUrl}/about`,
+          mainEntity: { "@id": personId },
+        }}
+      />
       <Container>
         <Eyebrow>about</Eyebrow>
 

@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container, ctaClass } from "@/components/ui/primitives";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  description: "This route isn't in the build.",
+  alternates: { canonical: null },
+  openGraph: null,
+};
 
 export default function NotFound() {
   return (

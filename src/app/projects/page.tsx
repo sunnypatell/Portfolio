@@ -16,7 +16,6 @@ export const metadata: Metadata = {
   title: "Projects",
   description:
     "Projects Sunny Patel has built and shipped end to end: a GPU verification tool published with a DOI, a resume screener thousands of people use, open-source developer tools, security work, and an independent research paper.",
-  alternates: { canonical: "/projects" },
 };
 
 export default function ProjectsPage() {
@@ -51,6 +50,7 @@ export default function ProjectsPage() {
                 >
                   <ProjectWindow
                     src={p.image}
+                    sizes="(min-width: 1024px) 504px, 100vw"
                     alt={`${p.name} screenshot`}
                     url={WEB_PROJECTS.includes(p.slug) ? p.links.live : undefined}
                     objectPosition={p.imagePosition}
@@ -160,6 +160,7 @@ export default function ProjectsPage() {
               <Link href={`/projects/${p.slug}`} className="group block">
                 <ProjectWindow
                   src={p.image}
+                  sizes="(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw"
                   alt={`${p.name} screenshot`}
                   url={WEB_PROJECTS.includes(p.slug) ? p.links.live : undefined}
                   objectPosition={p.imagePosition}

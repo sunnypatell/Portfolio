@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Hero } from "@/components/home/hero";
@@ -12,6 +13,15 @@ import {
   featuredProjects,
   WEB_PROJECTS,
 } from "@/content/site";
+import { openGraph } from "@/lib/metadata";
+
+export const metadata: Metadata = {
+  openGraph: {
+    ...openGraph,
+    description:
+      "A developer across the whole stack, from real-time web to the infrastructure underneath.",
+  },
+};
 
 export default function Home() {
   return (
@@ -42,6 +52,7 @@ export default function Home() {
                 <Link href={`/projects/${p.slug}`} className="group block">
                   <ProjectWindow
                     src={p.image}
+                    sizes="(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw"
                     alt={`${p.name} screenshot`}
                     url={WEB_PROJECTS.includes(p.slug) ? p.links.live : undefined}
                     objectPosition={p.imagePosition}

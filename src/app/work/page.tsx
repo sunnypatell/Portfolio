@@ -9,7 +9,6 @@ import { education, certifications } from "@/content/site";
 export const metadata: Metadata = {
   title: "Work",
   description: "Sunny Patel's experience across product engineering, IT, and infrastructure.",
-  alternates: { canonical: "/work" },
 };
 
 export default function WorkPage() {

@@ -5,33 +5,45 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Container, Eyebrow } from "@/components/ui/primitives";
 import { RevealText } from "@/components/motion/reveal-text";
 import { Reveal } from "@/components/ui/reveal";
-import { GithubIcon, OrcidIcon } from "@/components/ui/icons";
-import { CopyButton } from "@/components/ui/copy-button";
-import { ogImage, research } from "@/content/site";
+import { GithubIcon } from "@/components/ui/icons";
+import { CiteBlock } from "@/components/ui/cite-block";
+import { JsonLd, breadcrumbs, personId } from "@/components/ui/json-ld";
+import { research, siteUrl } from "@/content/site";
+import { openGraph } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: research.title,
   description:
     "An independent research paper by Sunny Patel on the reliability of semantic caches for large language models: false hits, downstream cost, and calibration.",
-  alternates: { canonical: "/research" },
-  openGraph: {
-    type: "article",
-    title: `${research.title} · Sunny Patel`,
-    description:
-      "An independent, DOI-published research paper on the reliability of semantic caches for large language models.",
-    url: "/research",
-    images: [ogImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${research.title} · Sunny Patel`,
-    images: [ogImage.url],
-  },
+  openGraph: { ...openGraph, type: "article" },
 };
 
 export default function ResearchPage() {
   return (
     <div className="pt-28 pb-28">
+      <JsonLd
+        data={{
+          "@graph": [
+            {
+              "@type": "ScholarlyArticle",
+              headline: research.title,
+              description: research.subtitle,
+              author: { "@id": personId },
+              datePublished: research.year,
+              pagination: `1-${research.pages}`,
+              identifier: research.doi,
+              sameAs: research.doi,
+              url: `${siteUrl}/research`,
+              encoding: {
+                "@type": "MediaObject",
+                encodingFormat: "application/pdf",
+                contentUrl: `${siteUrl}${research.pdf}`,
+              },
+            },
+            breadcrumbs(["Projects", "/projects"], [research.title, "/research"]),
+          ],
+        }}
+      />
       <Container>
         <Link
           href="/projects"
@@ -51,7 +63,7 @@ export default function ResearchPage() {
 
         <RevealText
           as="h1"
-          className="mt-4 max-w-3xl font-display text-[2.4rem] font-semibold leading-[1.0] tracking-[-0.03em] text-bone sm:text-6xl"
+          className="mt-4 max-w-3xl text-balance font-display text-[2.4rem] font-semibold leading-[1.0] tracking-[-0.03em] text-bone sm:text-6xl"
         >
           {research.title}
         </RevealText>
@@ -131,59 +143,7 @@ export default function ResearchPage() {
         </div>
       </Container>
 
-      <Container className="mt-16">
-        <div className="rounded-xl border border-line bg-surface/40 p-6 sm:p-8">
-          <Eyebrow>cite this work</Eyebrow>
-
-          <div className="mt-5 space-y-4">
-            <div className="rounded-lg border border-line bg-ink/40 p-4">
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-muted">
-                  APA
-                </span>
-                <CopyButton text={research.citation} label="Copy" />
-              </div>
-              <p className="mt-2.5 select-all break-words font-mono text-[0.8rem] leading-relaxed text-bone-dim">
-                {research.citation}
-              </p>
-            </div>
-
-            <div className="rounded-lg border border-line bg-ink/40 p-4">
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-muted">
-                  BibTeX
-                </span>
-                <CopyButton text={research.bibtex} label="Copy" />
-              </div>
-              <pre className="mt-2.5 select-all overflow-x-auto font-mono text-[0.72rem] leading-relaxed text-bone-dim">
-                {research.bibtex}
-              </pre>
-            </div>
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-xs">
-            <a
-              href={research.doi}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 text-ember transition-colors hover:text-ember-bright"
-            >
-              DOI: {research.doiLabel}
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
-            <a
-              href={research.orcid}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 text-muted transition-colors hover:text-bone"
-            >
-              <OrcidIcon className="h-4 w-4" />
-              ORCID
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
-          </div>
-        </div>
-      </Container>
+      <CiteBlock {...research} apa={research.citation} />
 
       <Container className="mt-24 border-t border-line pt-10">
         <Link

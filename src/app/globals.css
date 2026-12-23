@@ -46,6 +46,7 @@ html {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: hidden; /* contain decorative glow bleed without a horizontal scroll */
+  scroll-padding-top: 5rem; /* focus and in-page targets clear the fixed header */
 }
 
 body {
@@ -190,19 +191,21 @@ body {
   }
 }
 
-/* ── accessibility helpers ──────────────────────────────────────── */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+/* room for descenders inside splittext's line mask, which clips at the tight line box */
+.reveal-line-mask {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
 }
 
+/* without javascript nothing would ever reveal */
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ── accessibility helpers ──────────────────────────────────────── */
 .skip-link {
   position: fixed;
   top: 0;
