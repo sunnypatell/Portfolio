@@ -67,8 +67,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/index.html", destination: "/", permanent: true },
-      // temporary: these projects are parked, not removed
-      { source: "/projects/:slug(axelot|securebank)", destination: "/projects", permanent: false },
+      // temporary: this project is parked, not removed
+      { source: "/projects/securebank", destination: "/projects", permanent: false },
     ];
   },
   async headers() {
