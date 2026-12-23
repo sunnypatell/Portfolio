@@ -76,10 +76,10 @@ export default async function ProjectDetail({ params }: Props) {
           <span className="h-px w-6 bg-line" />
           <span className="text-muted">{p.tagline}</span>
           {p.active && (
-            <>
+            <span className="inline-flex items-center gap-3">
               <span className="h-px w-6 bg-line" />
               <ActivePill />
-            </>
+            </span>
           )}
         </div>
 

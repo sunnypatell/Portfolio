@@ -37,10 +37,10 @@ export default function ContactPage() {
               <Magnetic>
                 <a
                   href={`mailto:${profile.email}`}
-                  className="inline-flex items-center gap-3 font-display text-xl text-bone transition-colors hover:text-ember sm:text-2xl"
+                  className="inline-flex items-center gap-3 font-display text-xl text-bone transition-colors hover:text-ember max-[360px]:text-base sm:text-2xl"
                 >
                   <Mail className="h-5 w-5 shrink-0 text-ember" />
-                  <span className="min-w-0 [overflow-wrap:anywhere]">{profile.email}</span>
+                  {profile.email}
                 </a>
               </Magnetic>
             </div>

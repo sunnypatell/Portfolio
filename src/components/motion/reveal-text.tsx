@@ -43,7 +43,9 @@ export function RevealText({
       if (hydrating && readAlready()) return; // never hide text someone may be reading
 
       let split: SplitText | undefined;
+      let gone = false;
       const run = () => {
+        if (gone) return; // the visitor left while fonts were loading
         split = SplitText.create(el, {
           type: "lines",
           mask: "lines",
@@ -64,7 +66,10 @@ export function RevealText({
       if (document.fonts?.status === "loaded") run();
       else document.fonts.ready.then(run);
 
-      return () => split?.revert();
+      return () => {
+        gone = true;
+        split?.revert();
+      };
     },
     { scope: ref }
   );

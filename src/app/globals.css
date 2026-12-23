@@ -69,6 +69,16 @@ body {
   outline-offset: 2px;
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-bone) 28%, transparent);
 }
+/* chrome paints autofilled fields navy; keep them on the surface color and keep the ring */
+input:autofill {
+  -webkit-text-fill-color: var(--color-bone);
+  box-shadow: inset 0 0 0 100px var(--color-surface);
+}
+input:autofill:focus-visible {
+  box-shadow: inset 0 0 0 100px var(--color-surface),
+    0 0 0 4px color-mix(in srgb, var(--color-bone) 28%, transparent);
+}
+
 @layer base {
   :focus-visible {
     border-radius: 3px; /* layered, so controls with their own radius keep it */

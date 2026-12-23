@@ -59,7 +59,7 @@ function LiveDot() {
     <span
       aria-hidden
       className="relative -ml-0.5 inline-flex h-[7px] w-[7px] self-center"
-      title="Live count, updated in real time"
+      title="Live count from the ATS Screener"
     >
       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/70" />
       <span className="relative inline-flex h-[7px] w-[7px] rounded-full bg-emerald-400 ring-2 ring-emerald-400/15" />

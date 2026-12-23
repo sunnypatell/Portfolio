@@ -1,27 +1,18 @@
-"use client";
+import type { Experience } from "@/content/site";
 
-import { useState } from "react";
-import { experiences } from "@/content/site";
-import { cn } from "@/lib/utils";
+const nudge =
+  "transition-[translate] duration-300 ease-[var(--ease-premium)] md:group-hover/role:translate-x-1.5";
 
-// hovering a role brings it forward and quiets the rest (no layout shift).
-export function ExperienceSpotlight() {
-  const [active, setActive] = useState<number | null>(null);
-
+// hovering a role brings it forward and quiets the rest (no layout shift, no js).
+export function ExperienceSpotlight({ experiences }: { experiences: Experience[] }) {
   return (
-    <div onPointerLeave={() => setActive(null)} className="border-t border-line">
-      {experiences.map((e, i) => (
+    <div className="group/roles border-t border-line">
+      {experiences.map((e) => (
         <article
           key={e.company + e.start}
-          // a tap has no leave event, so only a real hover may dim the rest
-          onPointerEnter={(ev) => ev.pointerType === "mouse" && setActive(i)}
-          className={cn(
-            "grid gap-5 border-b border-line py-9 transition-[opacity,transform] duration-300 ease-[var(--ease-premium)] md:grid-cols-[210px_1fr] md:gap-10",
-            active !== null && active !== i ? "opacity-40 contrast-more:opacity-100" : "opacity-100",
-            active === i && "md:translate-x-1.5"
-          )}
+          className="group/role grid gap-5 border-b border-line py-9 transition-opacity duration-300 ease-[var(--ease-premium)] group-hover/roles:opacity-40 hover:opacity-100 contrast-more:group-hover/roles:opacity-100 md:grid-cols-[210px_1fr] md:gap-10"
         >
-          <div className="font-mono text-xs">
+          <div className={`font-mono text-xs ${nudge}`}>
             <div className="flex items-center gap-2 text-bone">
               {e.current && (
                 <span className="relative flex h-1.5 w-1.5">
@@ -39,7 +30,7 @@ export function ExperienceSpotlight() {
             </div>
           </div>
 
-          <div>
+          <div className={nudge}>
             <h3 className="font-display text-xl font-semibold tracking-tight text-bone sm:text-2xl">
               {e.role}
               <span className="text-muted"> · {e.company}</span>
