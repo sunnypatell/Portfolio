@@ -78,7 +78,7 @@ export default function AboutPage() {
             </div>
 
             <div className="mt-12">
-              <Eyebrow>now</Eyebrow>
+              <Eyebrow as="h2">now</Eyebrow>
               <ul className="mt-4 space-y-2.5">
                 {about.now.map((n) => (
                   <li
@@ -95,14 +95,14 @@ export default function AboutPage() {
         </div>
 
         <div className="mt-20 border-t border-line pt-14">
-          <Eyebrow>tools I reach for</Eyebrow>
+          <Eyebrow as="h2">tools I reach for</Eyebrow>
           <div className="mt-8 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {skills.map((g) => (
               <div key={g.group}>
-                <h2 className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.18em] text-bone">
+                <h3 className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.18em] text-bone">
                   <span className="h-px w-4 bg-ember" />
                   {g.group}
-                </h2>
+                </h3>
                 <ul className="mt-4 flex flex-wrap gap-2 font-mono text-[0.78rem]">
                   {g.items.map((it) => (
                     <li

@@ -80,6 +80,7 @@ function Palette({ onClose }: { onClose: () => void }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
+  const [copied, setCopied] = useState<boolean | null>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const filtered = search(query);
@@ -94,9 +95,22 @@ function Palette({ onClose }: { onClose: () => void }) {
     document.getElementById(`cmdk-${activeId}`)?.scrollIntoView({ block: "nearest" });
   }, [activeId]);
 
+  // long enough to read the confirmation
+  useEffect(() => {
+    if (!copied) return;
+    const id = window.setTimeout(onClose, 900);
+    return () => window.clearTimeout(id);
+  }, [copied, onClose]);
+
   const run = async (cmd: Cmd | undefined) => {
     if (!cmd) return;
-    if ("copy" in cmd) await navigator.clipboard?.writeText(cmd.copy).catch(() => {});
+    if ("copy" in cmd) {
+      const write = async () => navigator.clipboard.writeText(cmd.copy);
+      return write().then(
+        () => setCopied(true),
+        () => setCopied(false)
+      );
+    }
     if ("href" in cmd) window.open(cmd.href, "_blank", "noopener,noreferrer");
     onClose();
     if ("to" in cmd) router.push(cmd.to);
@@ -160,6 +174,7 @@ function Palette({ onClose }: { onClose: () => void }) {
           {filtered.length === 0 && (
             <div className="px-5 py-8 text-center font-mono text-xs text-muted">No matches.</div>
           )}
+          {copied && <span className="sr-only">Copied to clipboard</span>}
         </div>
         <div
           id="cmdk-list"
@@ -194,7 +209,8 @@ function Palette({ onClose }: { onClose: () => void }) {
                         i === active ? "bg-ember/15 text-bone" : "text-bone-dim"
                       )}
                     >
-                      <span>{c.label}</span>
+                      {/* a blocked clipboard leaves the address on screen instead */}
+                      <span>{"copy" in c && copied !== null ? (copied ? "Copied" : c.copy) : c.label}</span>
                       {i === active && (
                         <span aria-hidden className="text-[0.7rem] text-ember">
                           &#9166;

@@ -118,7 +118,7 @@ export default function ResearchPage() {
 
       <Container className="mt-16 grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
         <div>
-          <Eyebrow>abstract</Eyebrow>
+          <Eyebrow as="h2">abstract</Eyebrow>
           <p className="mt-5 text-[1.05rem] leading-relaxed text-bone-dim">
             {research.summary}
           </p>
@@ -128,7 +128,7 @@ export default function ResearchPage() {
         </div>
 
         <div className="lg:border-l lg:border-line lg:pl-12">
-          <Eyebrow>key findings</Eyebrow>
+          <Eyebrow as="h2">key findings</Eyebrow>
           <ul className="mt-5 space-y-3">
             {research.findings.map((f, i) => (
               <li

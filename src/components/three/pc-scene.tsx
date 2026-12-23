@@ -15,7 +15,7 @@ const MODEL_URL = "/models/retro_computer.glb?v=6"; // swap this one path to use
 
 function Model({ scale }: { scale: number }) {
   const ref = useRef<Group>(null);
-  const { scene } = useGLTF(MODEL_URL);
+  const { scene } = useGLTF(MODEL_URL, false); // meshopt only, so skip the draco decoder
 
   // sketchfab ships every material as alphaMode BLEND (renders see-through); force opaque + depth write
   useMemo(() => {
@@ -50,7 +50,7 @@ function Model({ scale }: { scale: number }) {
     </Center>
   );
 }
-useGLTF.preload(MODEL_URL);
+useGLTF.preload(MODEL_URL, false);
 
 function ContextLossGuard({ onLost }: { onLost: () => void }) {
   const canvas = useThree((s) => s.gl.domElement);

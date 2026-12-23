@@ -27,7 +27,7 @@ export default function ContactPage() {
         </RevealText>
 
         <div className="mt-12 grid gap-14 lg:grid-cols-2 lg:gap-20">
-          <div>
+          <div className="min-w-0">
             <p className="max-w-md text-lg leading-relaxed text-bone-dim">
               Open to new-grad roles and hard problems. The fastest way to reach
               me is right here.
@@ -39,8 +39,8 @@ export default function ContactPage() {
                   href={`mailto:${profile.email}`}
                   className="inline-flex items-center gap-3 font-display text-xl text-bone transition-colors hover:text-ember sm:text-2xl"
                 >
-                  <Mail className="h-5 w-5 text-ember" />
-                  {profile.email}
+                  <Mail className="h-5 w-5 shrink-0 text-ember" />
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{profile.email}</span>
                 </a>
               </Magnetic>
             </div>
@@ -80,8 +80,8 @@ export default function ContactPage() {
               <Image
                 src="/assets/contact-bitmoji.webp"
                 alt=""
-                width={320}
-                height={320}
+                width={176}
+                height={176}
                 className="float-bob w-36 select-none drop-shadow-[0_12px_30px_rgba(0,0,0,0.45)] sm:w-44"
               />
             </div>

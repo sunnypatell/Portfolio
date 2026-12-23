@@ -14,13 +14,13 @@ export function CiteBlock({ apa, bibtex, doi, doiLabel, orcid }: Props) {
   return (
     <Container className="mt-16">
       <div className="rounded-xl border border-line bg-surface/40 p-6 sm:p-8">
-        <Eyebrow>cite this work</Eyebrow>
+        <Eyebrow as="h2">cite this work</Eyebrow>
 
         <div className="mt-5 space-y-4">
           <div className="rounded-lg border border-line bg-ink/40 p-4">
             <div className="flex items-center justify-between gap-3">
               <span className={kind}>APA</span>
-              <CopyButton text={apa} label="Copy" />
+              <CopyButton text={apa} what="APA citation" />
             </div>
             <p className="mt-2.5 select-all break-words font-mono text-[0.8rem] leading-relaxed text-bone-dim">
               {apa}
@@ -30,7 +30,7 @@ export function CiteBlock({ apa, bibtex, doi, doiLabel, orcid }: Props) {
           <div className="rounded-lg border border-line bg-ink/40 p-4">
             <div className="flex items-center justify-between gap-3">
               <span className={kind}>BibTeX</span>
-              <CopyButton text={bibtex} label="Copy" />
+              <CopyButton text={bibtex} what="BibTeX citation" />
             </div>
             <pre
               tabIndex={0}

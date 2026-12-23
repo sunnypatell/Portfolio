@@ -68,12 +68,18 @@ body {
   outline: 2px solid var(--color-ember);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-bone) 28%, transparent);
-  border-radius: 3px;
+}
+@layer base {
+  :focus-visible {
+    border-radius: 3px; /* layered, so controls with their own radius keep it */
+  }
 }
 
 /* command-palette search field is auto-focused inside a clipped rounded dialog;
-   the active-row highlight carries focus state, so drop the (clipped) input ring */
-.cmdk-input:focus-visible {
+   the active-row highlight carries focus state, so drop the (clipped) input ring.
+   main only takes focus from the skip link, where a page-sized ring says nothing */
+.cmdk-input:focus-visible,
+main:focus-visible {
   outline: none;
   box-shadow: none;
 }

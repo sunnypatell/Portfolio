@@ -166,7 +166,7 @@ export default async function ProjectDetail({ params }: Props) {
         </div>
 
         <div className="lg:border-l lg:border-line lg:pl-12">
-          <Eyebrow>highlights</Eyebrow>
+          <Eyebrow as="h2">highlights</Eyebrow>
           <ul className="mt-5 space-y-3">
             {p.highlights.map((h, i) => (
               <li
@@ -181,7 +181,7 @@ export default async function ProjectDetail({ params }: Props) {
             ))}
           </ul>
 
-          <Eyebrow className="mt-10">built with</Eyebrow>
+          <Eyebrow as="h2" className="mt-10">built with</Eyebrow>
           <ul className="mt-5 flex flex-wrap gap-2 font-mono text-[0.78rem]">
             {p.stack.map((s) => (
               <li
@@ -195,7 +195,7 @@ export default async function ProjectDetail({ params }: Props) {
 
           {p.team && (
             <>
-              <Eyebrow className="mt-10">team</Eyebrow>
+              <Eyebrow as="h2" className="mt-10">team</Eyebrow>
               <p className="mt-4 text-[0.95rem] leading-relaxed text-bone-dim">
                 {p.team}
               </p>

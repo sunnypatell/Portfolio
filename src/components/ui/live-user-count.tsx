@@ -77,10 +77,13 @@ function Counter({ fallback }: { fallback: string }) {
       ref={ref}
       className="relative inline-block [font-variant-numeric:tabular-nums]"
     >
-      <span aria-hidden className="invisible">
-        {reserve}
-      </span>
-      <span className="absolute inset-0">{shown}</span>
+      <span className="select-none opacity-0 noscript:opacity-100">{reserve}</span>
+      {/* drawn from an attribute so the page text only ever holds the real figure */}
+      <span
+        aria-hidden
+        data-count={shown}
+        className="absolute inset-0 before:content-[attr(data-count)] noscript:hidden"
+      />
     </span>
   );
 }

@@ -43,9 +43,16 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [serverError, setServerError] = useState("");
   const [errors, setErrors] = useState<Errors>({});
+  const busy = status === "sending" || status === "sent";
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onInput(e: React.InputEvent<HTMLFormElement>) {
+    const { name } = e.target as HTMLInputElement;
+    if (name in errors) setErrors((prev) => ({ ...prev, [name]: undefined }));
+  }
+
+  async function onSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (busy) return;
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
 
@@ -102,7 +109,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5" noValidate>
+    <form onSubmit={onSubmit} onInput={onInput} className="min-w-0 space-y-5" noValidate>
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
           <label htmlFor="name" className={label}>
@@ -180,20 +187,21 @@ export function ContactForm() {
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          disabled={status === "sending" || status === "sent"}
-          className={`${ctaClass} disabled:opacity-60`}
+          aria-disabled={busy} // the native attribute would drop keyboard focus
+          className={`${ctaClass} aria-disabled:pointer-events-none aria-disabled:opacity-60`}
         >
           {status === "sending"
             ? "Sending"
             : status === "sent"
               ? "Sent, talk soon"
               : "Send message"}
-          {status === "idle" && (
+          {!busy && (
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           )}
         </button>
 
         <p id="form-status" role="status" aria-live="polite" className="font-mono text-xs">
+          {status === "sending" && <span className="sr-only">Sending</span>}
           {status === "error" && serverError && (
             <span className="text-ember">{serverError}</span>
           )}

@@ -6,7 +6,8 @@ import { useMediaQuery, usePrefersReducedMotion } from "@/lib/hooks";
 
 // fine-pointer-only cursor: instant dot + lagging ring that grows over interactive targets
 export function CustomCursor() {
-  const fine = useMediaQuery("(pointer: fine)");
+  // forced colors would paint the dot in the page color, so those users keep the os pointer
+  const fine = useMediaQuery("(pointer: fine) and (forced-colors: none)");
   const reduced = usePrefersReducedMotion();
   const enabled = fine && !reduced;
   const dot = useRef<HTMLDivElement>(null);

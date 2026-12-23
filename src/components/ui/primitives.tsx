@@ -18,18 +18,21 @@ export function Container({
   );
 }
 
-// mono eyebrow with optional stack-descent index + hairline tick
+// mono eyebrow with optional stack-descent index + hairline tick.
+// pass as="h2" where it is the section's only title
 export function Eyebrow({
+  as: Tag = "span",
   index,
   children,
   className,
 }: {
+  as?: "span" | "h2";
   index?: string;
   children: React.ReactNode;
   className?: string;
 }) {
   return (
-    <span
+    <Tag
       className={cn(
         "inline-flex items-center gap-3 font-mono text-[0.7rem] uppercase tracking-[0.22em] text-muted",
         className
@@ -38,7 +41,7 @@ export function Eyebrow({
       {index && <span className="text-ember tabular-nums">{index}</span>}
       <span className="h-px w-7 bg-line" aria-hidden />
       {children}
-    </span>
+    </Tag>
   );
 }
 

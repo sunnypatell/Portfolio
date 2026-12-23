@@ -17,7 +17,7 @@ export function ExperienceSpotlight() {
           onPointerEnter={(ev) => ev.pointerType === "mouse" && setActive(i)}
           className={cn(
             "grid gap-5 border-b border-line py-9 transition-[opacity,transform] duration-300 ease-[var(--ease-premium)] md:grid-cols-[210px_1fr] md:gap-10",
-            active !== null && active !== i ? "opacity-40" : "opacity-100",
+            active !== null && active !== i ? "opacity-40 contrast-more:opacity-100" : "opacity-100",
             active === i && "md:translate-x-1.5"
           )}
         >

@@ -50,6 +50,9 @@ export default function ResumePage() {
           </div>
         </div>
 
+        <p className="sr-only">
+          The pages below are images. The PDF above has the same content as readable text.
+        </p>
         <div className="mx-auto mt-14 flex max-w-[840px] flex-col gap-8">
           {PAGES.map((src, i) => (
             <div

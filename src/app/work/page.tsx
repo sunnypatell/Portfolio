@@ -57,7 +57,7 @@ export default function WorkPage() {
         </Reveal>
 
         <Reveal delay={0.06}>
-          <Eyebrow>certifications</Eyebrow>
+          <Eyebrow as="h2">certifications</Eyebrow>
           <ul className="mt-5 border-t border-line">
             {certifications.map((c) => (
               <li

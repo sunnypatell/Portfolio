@@ -45,7 +45,8 @@ export default function ProjectsPage() {
               <Parallax speed={0.95} className={cn(i % 2 === 1 && "lg:order-2")}>
                 <Link
                   href={`/projects/${p.slug}`}
-                  aria-label={`${p.name} case study`}
+                  aria-hidden // the heading beside it is the same link
+                  tabIndex={-1}
                   className="block"
                 >
                   <ProjectWindow
@@ -139,7 +140,7 @@ export default function ProjectsPage() {
       </Container>
 
       <Container className="mt-32 border-t border-line pt-16">
-        <Eyebrow>research</Eyebrow>
+        <Eyebrow as="h2">research</Eyebrow>
         <p className="mt-6 max-w-xl text-[0.97rem] leading-relaxed text-bone-dim">
           Most students never write a research paper unaffiliated with any
           institution. I did: preregistered, reproducible end to end, with a real
@@ -153,7 +154,7 @@ export default function ProjectsPage() {
       </Container>
 
       <Container className="mt-28 border-t border-line pt-16">
-        <Eyebrow>more work</Eyebrow>
+        <Eyebrow as="h2">more work</Eyebrow>
         <div className="mt-10 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
           {rest.map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.06}>
