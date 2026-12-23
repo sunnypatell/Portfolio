@@ -388,8 +388,7 @@ Browsers can't send raw ICMP, so the Electron build adds a Node.js backend behin
     year: "2025",
     active: true,
   },
-  // parked, not deleted: the "more work" grid is two wide, so it reads best with an even number.
-  // uncomment to bring SecureBank back and its route regenerates with it.
+  // parked, not deleted: uncomment to bring SecureBank back and its route regenerates with it.
   // {
   //   slug: "securebank",
   //   name: "SecureBank",
@@ -453,7 +452,6 @@ export const WEB_PROJECTS = ["ats-screener", "netdash"];
 
 // display order for the featured projects on the home and projects pages.
 // basalt leads: it is the only one of these nobody else has built.
-// keep this an even number: the home grid is two by two.
 const FEATURED_ORDER = ["basalt", "pebble-isle", "ats-screener", "sunnify"];
 
 export const featuredProjects = projects
