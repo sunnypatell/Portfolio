@@ -282,36 +282,35 @@ Pebble Isle is an independent project, not affiliated with or endorsed by Ninten
       { value: "3 MB", label: "for the whole game" },
     ],
   },
-  // parked, not deleted: uncomment to bring Axelot back, and add it to WEB_PROJECTS for its url bar.
-  // {
-  //   slug: "axelot",
-  //   name: "Axelot",
-  //   tagline: "Conflict-free real-time docs for developers",
-  //   oneLiner:
-  //     "A real-time collaborative writing platform where developers co-edit rich technical documents with live cursors, AI assistance, and one-click publishing.",
-  //   summary:
-  //     "Axelot lets developers co-edit technical documents in real time and publish them as a public portfolio. A full TipTap editor (tables, KaTeX, Mermaid, syntax-highlighted code) is bound to a Yjs CRDT and synced peer-to-peer over WebRTC, with Firestore for durable snapshots. Multi-provider auth, in-editor AI, and a scheduled trending feed round it out.",
-  //   detail: `Most collaborative editors either lock you into one vendor or break the moment two people type at once. Axelot does the hard version: many writers editing the same technical document at the same time, conflict-free, with live presence.
-  //
-  // A [TipTap](https://tiptap.dev/docs) rich-text editor is bound to a [Yjs](https://docs.yjs.dev) CRDT so concurrent edits converge on their own. Documents sync directly between browsers over a [WebRTC](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API) peer mesh, with Firestore holding durable snapshots and metadata, keeping live editing fast while still persisting state.
-  //
-  // The hard part is the seams. NextAuth handles Google, GitHub, and bcrypt-hashed email/password sign-in with Zod validation and enforced email verification, then mints a Firebase custom token server-side into the session so the browser can talk to Firestore securely. A trending feed blends logarithmic view scaling with recency and activity decay, recomputed by a \`CRON_SECRET\`-protected Vercel cron job that prioritizes active documents. AI editing actions stream completions through an [OpenRouter](https://openrouter.ai/docs) proxy.
-  //
-  // The result is a production-deployed platform that ships as a multi-stage Docker image. Axelot was a collaborative two-person build, and I owned core parts of the system end to end.`,
-  //   highlights: [
-  //     "Conflict-free concurrent editing: a Yjs CRDT bound to TipTap, synced browser-to-browser over a WebRTC peer mesh",
-  //     "Server-side Firebase custom tokens minted into the NextAuth session, so the browser hits Firestore under real security rules",
-  //     "Trending feed weighting logarithmic views against recency and activity decay, recomputed by a `CRON_SECRET`-guarded cron",
-  //     "In-editor AI streaming token by token through an OpenRouter proxy; tables, KaTeX, Mermaid, and Shiki code",
-  //     "Durable Firestore snapshots behind the live mesh, shipped as a multi-stage Docker image",
-  //   ],
-  //   stack: ["Next.js", "React", "TypeScript", "TipTap", "Yjs (CRDT)", "WebRTC", "Firebase", "NextAuth", "OpenRouter", "Docker"],
-  //   links: { live: "https://www.axelot.io", repo: "https://github.com/sunnypatell/axelot" },
-  //   image: "/assets/shots/axelot.webp",
-  //   featured: false,
-  //   year: "2025",
-  //   team: "Collaborative two-person build",
-  // },
+  {
+    slug: "axelot",
+    name: "Axelot",
+    tagline: "Conflict-free real-time docs for developers",
+    oneLiner:
+      "A real-time collaborative writing platform where developers co-edit rich technical documents with live cursors, AI assistance, and one-click publishing.",
+    summary:
+      "Axelot lets developers co-edit technical documents in real time and publish them as a public portfolio. A full TipTap editor (tables, KaTeX, Mermaid, syntax-highlighted code) is bound to a Yjs CRDT and synced peer-to-peer over WebRTC, with Firestore for durable snapshots. Multi-provider auth, in-editor AI, and a scheduled trending feed round it out.",
+    detail: `Most collaborative editors either lock you into one vendor or break the moment two people type at once. Axelot does the hard version: many writers editing the same technical document at the same time, conflict-free, with live presence.
+
+A [TipTap](https://tiptap.dev/docs) rich-text editor is bound to a [Yjs](https://docs.yjs.dev) CRDT so concurrent edits converge on their own. Documents sync directly between browsers over a [WebRTC](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API) peer mesh, with Firestore holding durable snapshots and metadata, keeping live editing fast while still persisting state.
+
+The hard part is the seams. NextAuth handles Google, GitHub, and bcrypt-hashed email/password sign-in with Zod validation and enforced email verification, then mints a Firebase custom token server-side into the session so the browser can talk to Firestore securely. A trending feed blends logarithmic view scaling with recency and activity decay, recomputed by a \`CRON_SECRET\`-protected Vercel cron job that prioritizes active documents. AI editing actions stream completions through an [OpenRouter](https://openrouter.ai/docs) proxy.
+
+The result is a production-deployed platform that ships as a multi-stage Docker image. Axelot was a collaborative two-person build, and I owned core parts of the system end to end.`,
+    highlights: [
+      "Conflict-free concurrent editing: a Yjs CRDT bound to TipTap, synced browser-to-browser over a WebRTC peer mesh",
+      "Server-side Firebase custom tokens minted into the NextAuth session, so the browser hits Firestore under real security rules",
+      "Trending feed weighting logarithmic views against recency and activity decay, recomputed by a `CRON_SECRET`-guarded cron",
+      "In-editor AI streaming token by token through an OpenRouter proxy; tables, KaTeX, Mermaid, and Shiki code",
+      "Durable Firestore snapshots behind the live mesh, shipped as a multi-stage Docker image",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "TipTap", "Yjs (CRDT)", "WebRTC", "Firebase", "NextAuth", "OpenRouter", "Docker"],
+    links: { live: "https://www.axelot.io", repo: "https://github.com/sunnypatell/axelot" },
+    image: "/assets/shots/axelot.webp",
+    featured: false,
+    year: "2025",
+    team: "Collaborative two-person build",
+  },
   {
     slug: "sunnify",
     name: "Sunnify",
@@ -448,7 +447,7 @@ After the original single-file build, the game was refactored into eight documen
 ];
 
 // projects with a public web deploy get a url bar in the window chrome
-export const WEB_PROJECTS = ["ats-screener", "netdash"];
+export const WEB_PROJECTS = ["ats-screener", "axelot", "netdash"];
 
 // display order for the featured projects on the home and projects pages.
 // basalt leads: it is the only one of these nobody else has built.
