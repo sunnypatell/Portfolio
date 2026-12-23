@@ -25,7 +25,7 @@ export function ScrollCue() {
       <span className="font-mono text-[0.6rem] uppercase tracking-[0.28em] text-muted">
         scroll
       </span>
-      <ChevronDown className="h-4 w-4 animate-bounce text-ember" />
+      <ChevronDown className={cn("h-4 w-4 text-ember", !hidden && "animate-bounce")} />
     </div>
   );
 }

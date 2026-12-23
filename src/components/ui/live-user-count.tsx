@@ -69,8 +69,8 @@ function Counter({ fallback }: { fallback: string }) {
   }, [target]);
 
   const shown = failed ? fallback : format(display);
-  // reserve the final width (tabular figures) so the count-up never reflows the dot + label
-  const reserve = failed || target == null ? fallback : format(target);
+  // tabular figures, so the fallback's digits already hold the width the live count will need
+  const reserve = target != null ? format(target) : failed ? fallback : fallback.replace(/\D+$/, "");
 
   return (
     <span

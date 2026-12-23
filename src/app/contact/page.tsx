@@ -80,8 +80,9 @@ export default function ContactPage() {
               <Image
                 src="/assets/contact-bitmoji.webp"
                 alt=""
-                width={176}
-                height={176}
+                width={320}
+                height={320}
+                loading="eager"
                 className="float-bob w-36 select-none drop-shadow-[0_12px_30px_rgba(0,0,0,0.45)] sm:w-44"
               />
             </div>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Container, Eyebrow } from "@/components/ui/primitives";
 import { RevealText } from "@/components/motion/reveal-text";
-import { Reveal } from "@/components/ui/reveal";
+import { Reveal, RiseIn } from "@/components/ui/reveal";
 import { RichText } from "@/components/ui/rich-text";
 import { JsonLd, personId } from "@/components/ui/json-ld";
 import { about, siteUrl, skills } from "@/content/site";
@@ -19,7 +19,7 @@ export default function AboutPage() {
         data={{
           "@type": "ProfilePage",
           url: `${siteUrl}/about`,
-          mainEntity: { "@id": personId },
+          mainEntity: { "@type": "Person", "@id": personId, name: "Sunny Patel" },
         }}
       />
       <Container>
@@ -68,13 +68,16 @@ export default function AboutPage() {
             </RevealText>
 
             <div className="mt-8 space-y-5 text-lg leading-relaxed text-bone-dim">
-              {about.paragraphs.map((p, i) => (
-                <Reveal key={i} delay={i * 0.05}>
-                  <p>
-                    <RichText text={p} />
-                  </p>
-                </Reveal>
-              ))}
+              {about.paragraphs.map((p, i) => {
+                const Enter = i < 2 ? RiseIn : Reveal;
+                return (
+                  <Enter key={i} delay={i * 0.05}>
+                    <p>
+                      <RichText text={p} />
+                    </p>
+                  </Enter>
+                );
+              })}
             </div>
 
             <div className="mt-12">

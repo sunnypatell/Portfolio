@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { cn } from "@/lib/utils";
 
 type RevealProps = {
   children: React.ReactNode;
@@ -8,6 +9,15 @@ type RevealProps = {
   delay?: number;
   y?: number;
 };
+
+// the same rise in pure css, for first-screen content that can't wait on javascript
+export function RiseIn({ children, className, delay = 0 }: Omit<RevealProps, "y">) {
+  return (
+    <div className={cn("rise-in", className)} style={{ animationDelay: `${delay}s` }}>
+      {children}
+    </div>
+  );
+}
 
 // shared scroll-reveal: fades and rises once on entry, fades only under reduced motion
 export function Reveal({ children, className, delay = 0, y = 18 }: RevealProps) {

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Container, Eyebrow } from "@/components/ui/primitives";
 import { RevealText } from "@/components/motion/reveal-text";
-import { Reveal } from "@/components/ui/reveal";
+import { Reveal, RiseIn } from "@/components/ui/reveal";
 import { Parallax } from "@/components/motion/parallax";
 import { ProjectWindow } from "@/components/ui/project-window";
 import { RichText } from "@/components/ui/rich-text";
@@ -138,7 +138,7 @@ export default async function ProjectDetail({ params }: Props) {
 
       <Container className="mt-14">
         <div className="mx-auto max-w-[980px]">
-          <Reveal>
+          <RiseIn>
             <Parallax speed={0.96}>
               <ProjectWindow
                 src={p.image}
@@ -150,7 +150,7 @@ export default async function ProjectDetail({ params }: Props) {
                 preload
               />
             </Parallax>
-          </Reveal>
+          </RiseIn>
         </div>
       </Container>
 

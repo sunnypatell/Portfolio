@@ -179,6 +179,17 @@ main:focus-visible {
   }
 }
 
+/* first-screen twin of the Reveal component */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.rise-in {
+  animation: rise-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
 /* ── custom cursor (fine pointers only) ─────────────────────────── */
 .cursor-dot {
   position: fixed;

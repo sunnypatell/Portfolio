@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Container, Eyebrow } from "@/components/ui/primitives";
 import { RevealText } from "@/components/motion/reveal-text";
-import { Reveal } from "@/components/ui/reveal";
+import { RiseIn } from "@/components/ui/reveal";
 import { GithubIcon } from "@/components/ui/icons";
 import { CiteBlock } from "@/components/ui/cite-block";
 import { JsonLd, breadcrumbs, personId } from "@/components/ui/json-ld";
@@ -94,7 +94,7 @@ export default function ResearchPage() {
       </Container>
 
       <Container className="mt-14">
-        <Reveal>
+        <RiseIn>
           <figure className="mx-auto max-w-4xl overflow-hidden rounded-xl border border-line bg-white shadow-float">
             <div className="p-6 sm:p-8">
               <Image
@@ -113,7 +113,7 @@ export default function ResearchPage() {
               close but mean different things.
             </figcaption>
           </figure>
-        </Reveal>
+        </RiseIn>
       </Container>
 
       <Container className="mt-16 grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">

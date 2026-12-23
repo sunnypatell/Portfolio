@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useBrowserValue } from "@/lib/hooks";
 
 gsap.registerPlugin(SplitText, ScrollTrigger);
 
@@ -16,6 +17,12 @@ type Props = {
   start?: string;
 };
 
+// on a slow load the server html is readable long before this script runs
+function readAlready() {
+  const [paint] = performance.getEntriesByName("first-contentful-paint");
+  return paint !== undefined && performance.now() - paint.startTime > 600;
+}
+
 // per-line mask reveal: lines rise from behind a clip edge, staggered.
 // font-aware (waits for fonts) and reduced-motion safe.
 export function RevealText({
@@ -26,12 +33,14 @@ export function RevealText({
   start = "top 85%",
 }: Props) {
   const ref = useRef<HTMLElement>(null);
+  const hydrating = useBrowserValue(() => false, true);
 
   useGSAP(
     () => {
       const el = ref.current;
       if (!el) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (hydrating && readAlready()) return; // never hide text someone may be reading
 
       let split: SplitText | undefined;
       const run = () => {
