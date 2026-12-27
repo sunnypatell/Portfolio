@@ -357,35 +357,41 @@ The suite runs 650+ pytest cases on every push across a 15-job matrix (3 OSes x 
   },
   {
     slug: "netdash",
-    name: "Netdash",
-    tagline: "40+ network tools in one app",
+    name: "NetDash",
+    tagline: "Network and security answers in plain words",
     oneLiner:
-      "A cross-platform network engineering workbench: 40+ tools, RFC-correct IP math in the browser, and a native Electron backend for real ping, traceroute, and port scanning.",
+      "When a site is down, a domain looks suspicious, or company email lands in spam, NetDash helps you see what is behind it. 63 free network, security, and developer tools, with no account needed.",
     summary:
-      "Netdash folds 40+ network engineering utilities into one web and desktop app: subnet and VLSM planning, IPv4/IPv6 calculators, multi-vendor config generation, IP-conflict detection, and DNS-over-HTTPS. Every calculation runs client-side with RFC-correct algorithms; the Electron build adds a Node.js backend for raw ICMP ping, traceroute, and port scanning that browsers can't do. Signed-in users get Firestore project sync with role-based sharing.",
-    detail: `Network engineers stitch together a dozen disconnected utilities for routine work: subnetting, VLSM planning, config generation, DNS lookups, conflict detection. Netdash folds 40+ of them into one privacy-first app that runs in the browser or as a native desktop build.
+      "Everyday network and security questions usually mean a dozen different websites and command-line tools. NetDash answers them in one place: who owns this domain, can someone fake our email, how urgent is this vulnerability, is it our network or theirs? Every answer opens with a plain sentence, then the evidence. It is free and works without an account, and no NetDash server sits in between.",
+    detail: `Everyday network and security questions usually mean a dozen different websites and command-line tools. NetDash starts from one search box instead. Paste a domain, an IP address, a certificate, or the headers of a suspicious email, and it offers the tools that fit. **Every answer opens with one plain sentence**, then the evidence, so you do not have to be a network engineer to act on it.
 
-The hard part is correctness. The IP math is RFC-correct, not approximate: bitwise IPv4 subnetting with [RFC 3021](https://www.rfc-editor.org/info/rfc3021/) /31 point-to-point handling, IPv6 expansion with longest-run zero compression and solicited-node multicast derivation, CIDR summarization with boundary alignment, and a first-fit-descending VLSM allocator that reports utilization and slack.
+People paste sensitive things into tools like these, so NetDash is clear about where they go. 44 of the 63 tools work entirely on your own device, and the other 19 ask a public service directly and name it on the page. No NetDash server sits in between, and the optional account only syncs and shares projects you save. An automated test fails if the web app's code calls a service the [privacy page](https://netdash-toolkit.vercel.app/docs/privacy/what-leaves-your-device/) does not list.
 
-The DNS engine speaks DNS-over-HTTPS to five providers, parsing both JSON and dns-message wire formats, with a TTL-aware LRU cache and DNSSEC AD-flag checks. RTT testing uses the Performance API for median, p95, and jitter.
+The hard part is running real network tests. A browser is not allowed to send a ping, trace a route, or read a site's certificate, so the website hands those to [Globalping](https://globalping.io), a network of volunteer probes whose results are public. The desktop app can run them from your own machine. Its window is sandboxed, and a separate process checks every request and never opens a shell, so a malicious host name cannot run as a command.
 
-Browsers can't send raw ICMP, so the Electron build adds a Node.js backend behind a context-isolated IPC bridge, with hostname and port validation that blocks command injection before any shell call. Firestore rules enforce owner/editor/admin tiers and bar collaborators from changing ownership.`,
+A wrong answer sends someone to fix the wrong thing, so the rule is that **a failed check is never shown as a clean result**. A spam blocklist, for example, only counts once it passes its own test ([RFC 5782](https://www.rfc-editor.org/info/rfc5782/)), because a list that refuses to answer looks the same as a clean result. I checked every tool against an independent reference, such as a published standard or a real browser, and fixed the errors.`,
     highlights: [
-      "RFC-correct IP math: [RFC 3021](https://www.rfc-editor.org/info/rfc3021/) /31 subnetting, IPv6 zero-compression, CIDR summarization, first-fit-descending VLSM",
-      "[DNS-over-HTTPS](https://www.rfc-editor.org/info/rfc8484/) to 5 providers, JSON and wire-format parsing, TTL-aware LRU cache, [DNSSEC](https://www.rfc-editor.org/info/rfc4035/) AD-flag checks",
-      "Native Electron backend over a context-isolated IPC bridge for real ICMP ping, traceroute, and port scans",
-      "Hostname and port validation that blocks command injection before any shell call",
-      "Firestore owner/editor/admin tiers; Cisco IOS and Aruba CX config generation; WCAG 2.2 AA",
+      "Shows whether someone can send fake email as your company, reading SPF, DKIM, and DMARC together, then writes the next DNS record to publish, one safe step at a time",
+      "Finds registered lookalikes of your domain, and shows if a vulnerability is on [CISA's list](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) of ones used in real attacks",
+      "One lookup page, fed by more than 20 public sources (OSINT), shows the listed owner and host of a domain or IP address, plus open ports and abuse reports for an IP",
+      "Writes firewall rules for 14 platforms (Cisco, Juniper, Palo Alto, AWS, and others), flags rules that can never match, and shows which rule decides a test packet",
+      "Releases ship with [SLSA Build Level 3](https://slsa.dev) provenance, a full dependency list, and checksums, so a download can be traced to the commit it was built from",
     ],
-    stack: ["TypeScript", "Next.js", "React", "Electron", "Node.js", "Firebase", "Tailwind CSS", "DNS-over-HTTPS"],
+    stack: ["TypeScript", "Next.js", "React", "Electron", "Firebase", "Tailwind CSS", "Globalping", "Vitest", "Astro Starlight"],
     links: {
-      live: "https://netdash-toolkit.vercel.app/",
+      live: "https://netdash-toolkit.vercel.app",
       repo: "https://github.com/sunnypatell/netdash-toolkit",
+      docs: "https://netdash-toolkit.vercel.app/docs/",
     },
-    image: "/assets/shots/netdash.webp",
+    image: "/assets/shots/netdash-v4.webp",
     featured: false,
     year: "2025",
     active: true,
+    metrics: [
+      { value: "63", label: "free tools" },
+      { value: "44", label: "run fully on your device" },
+      { value: "7,000+", label: "automated tests" },
+    ],
   },
   // parked, not deleted: uncomment to bring SecureBank back and its route regenerates with it.
   // {
