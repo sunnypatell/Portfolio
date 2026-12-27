@@ -275,7 +275,6 @@ Pebble Isle is an independent project, not affiliated with or endorsed by Ninten
     imageAlt: "Pebble Isle box art: the front cover, the back cover, and the disc",
     featured: true,
     year: "2026",
-    active: true,
     metrics: [
       { value: "11", label: "minigames" },
       { value: "160", label: "solo stages" },
