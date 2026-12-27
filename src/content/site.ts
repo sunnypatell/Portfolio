@@ -173,7 +173,6 @@ Nothing NVIDIA wrote is in it. No source, no headers, no documentation: it drive
     image: "/assets/shots/basalt.webp",
     featured: true,
     year: "2026",
-    active: true,
     badges: [
       {
         src: "https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22072811-d9663d?style=flat&labelColor=15191c",
